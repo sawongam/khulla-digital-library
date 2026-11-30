@@ -55,7 +55,7 @@ Commit messages follow a conventional format, also enforced by a hook:
 type(scope): message
 ```
 
-Valid types: `feat`, `fix`, `chore`, `refactor`, `sync`, `ci`.
+Valid types: `feat`, `fix`, `perf`, `refactor`, `style`, `test`, `docs`, `chore`, `ci`, `sync`.
 
 ```
 feat(catalog): add ISBN lookup to the title editor

@@ -195,7 +195,7 @@ The full guide lives in [docs/architecture](./docs/architecture/) - folder conve
 
 Contributions are welcome. See [docs/contributing](./docs/contributing/) for setup, conventions and the pull-request flow. Everyone taking part is expected to follow the [Code of Conduct](./CODE_OF_CONDUCT.md).
 
-Commits follow a conventional format - `type(scope): message` with types `feat`, `fix`, `chore`, `refactor`, `sync`, `ci` - enforced by a git hook. Branch off `dev`; direct commits to `dev` and `prod` are blocked.
+Commits follow a conventional format - `type(scope): message` with types `feat`, `fix`, `perf`, `refactor`, `style`, `test`, `docs`, `chore`, `ci`, `sync` - enforced by a git hook. Branch off `dev`; direct commits to `dev` and `prod` are blocked.
 
 Found a bug? Open an issue with the platform, the version from Settings → About, and steps to reproduce. For anything security-sensitive, use private vulnerability reporting instead - see [SECURITY.md](./SECURITY.md).
 
