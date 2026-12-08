@@ -9,12 +9,14 @@ import 'package:khulla/app/router/app_router.dart';
 import 'package:khulla/core/di/injection.dart';
 import 'package:khulla/core/error/app_exception.dart';
 import 'package:khulla/core/feedback/app_toast.dart';
+import 'package:khulla/core/files/save_csv_file.dart';
 import 'package:khulla/core/lifecycle/dispose_bag.dart';
 import 'package:khulla/core/router/routes.dart';
 import 'package:khulla/features/members/domain/models/member.dart';
 import 'package:khulla/features/members/domain/models/member_query.dart';
 import 'package:khulla/features/members/presentation/cubit/member_cubit.dart';
 import 'package:khulla/features/members/presentation/cubit/member_state.dart';
+import 'package:khulla/features/members/presentation/member_labels.dart';
 import 'package:khulla/features/members/presentation/member_list_refresh.dart';
 import 'package:khulla/features/members/presentation/pages/member_form_dialog.dart';
 import 'package:khulla/features/members/presentation/widgets/member_card.dart';
@@ -22,6 +24,7 @@ import 'package:khulla/features/members/presentation/widgets/member_list_toolbar
 import 'package:khulla/features/members/presentation/widgets/member_table_columns.dart';
 import 'package:khulla/features/users/domain/user_role.dart';
 import 'package:khulla/l10n/l10n.dart';
+import 'package:khulla/shared/presentation/cubit/library_features_cubit.dart';
 import 'package:khulla/shared/utils/app_exception_l10n.dart';
 import 'package:khulla/shared/utils/permission_context.dart';
 import 'package:khulla/shared/widgets/collection_page_view.dart';
@@ -208,7 +211,63 @@ class _MemberListPageState extends State<MemberListPage> with DisposeBag {
       state.query.owesFines ||
       state.query.suspended ||
       state.query.expiring ||
+      state.query.inactiveWithin != null ||
+      state.query.lateLoansAtLeast != null ||
       state.query.archived;
+
+  /// Writes every member the current filters match - not just this page -
+  /// to a CSV, so a follow-up or clear-out list can leave the app.
+  Future<void> _exportMembers() async {
+    final l10n = context.l10n;
+    final chargesFines = context
+        .read<LibraryFeaturesCubit>()
+        .state
+        .chargesFines;
+    try {
+      final members = await context.read<MemberCubit>().loadMembersForExport();
+      final saved = await saveCsvFile(
+        filename: '${l10n.navMembers.toLowerCase()}.csv',
+        header: [
+          l10n.membersColumnName,
+          l10n.fieldBarcode,
+          l10n.membersColumnCategory,
+          l10n.fieldGrade,
+          l10n.fieldEmail,
+          l10n.fieldPhone,
+          l10n.fieldJoined,
+          l10n.membersColumnExpires,
+          l10n.membersColumnLoans,
+          if (chargesFines) l10n.membersColumnFines,
+          l10n.commonStatus,
+        ],
+        rows: [
+          for (final member in members)
+            [
+              member.fullName,
+              member.barcode,
+              member.memberTypeName,
+              member.grade ?? '',
+              member.email ?? '',
+              member.phone ?? '',
+              member.joined,
+              member.expires,
+              '${member.loansOut}',
+              if (chargesFines) member.finesOwed.display(),
+              member.status.label(l10n),
+            ],
+        ],
+      );
+      if (saved == null || !mounted) return;
+      AppToast.success(
+        context,
+        message: l10n.commonExportedRows(members.length),
+        description: saved.path,
+      );
+    } on AppException catch (error) {
+      if (!mounted) return;
+      AppToast.error(context, message: error.localizedMessage(l10n));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -251,8 +310,13 @@ class _MemberListPageState extends State<MemberListPage> with DisposeBag {
             onOwesFinesChanged: cubit.owesFinesChanged,
             onExpiringChanged: cubit.expiringChanged,
             onSuspendedChanged: cubit.suspendedChanged,
+            onInactiveWithinChanged: cubit.inactiveWithinChanged,
+            onLateLoansAtLeastChanged: cubit.lateLoansAtLeastChanged,
             onArchivedChanged: cubit.archivedChanged,
             onClearFilters: cubit.clearFilters,
+            onExport: state.totalCount == 0
+                ? null
+                : () => unawaited(_exportMembers()),
           ),
           items: state.members,
           columns: memberTableColumns(

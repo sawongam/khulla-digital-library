@@ -5,7 +5,6 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:khulla/app/router/route_access.dart';
 import 'package:khulla/core/di/injection.dart';
 import 'package:khulla/core/router/routes.dart';
 import 'package:khulla/features/catalog/copy/presentation/copy_list_page.dart';
@@ -45,7 +44,6 @@ import 'package:khulla/features/settings/presentation/pages/appearance_page.dart
 import 'package:khulla/features/settings/presentation/pages/backup_page.dart';
 import 'package:khulla/features/settings/presentation/pages/library_profile_page.dart';
 import 'package:khulla/features/settings/presentation/pages/loan_rules_page.dart';
-import 'package:khulla/features/staff_auth/presentation/auth/cubit/auth_cubit.dart';
 import 'package:khulla/features/users/presentation/cubit/staff_list_cubit.dart';
 import 'package:khulla/features/users/presentation/pages/role_list_page.dart';
 import 'package:khulla/features/users/presentation/pages/user_list_page.dart';
@@ -326,25 +324,19 @@ StatefulShellBranch guideBranch() => StatefulShellBranch(
   ],
 );
 
-/// The settings tree. [auth] is the live cubit, not a snapshot: where the
-/// section opens depends on the role, and the redirect reads it at redirect
-/// time because a role can change under a window left open. The component
+/// The settings tree. Only roles that can read the library's settings reach
+/// it at all - the rail hides it from the others and `accessFor` turns them
+/// away - so `/settings` always opens on the library profile. The component
 /// gallery is a development surface - [includeDesignGallery] is false in the
 /// release build, so there is no way to reach it by typing the URL either.
 StatefulShellBranch settingsBranch({
-  required AuthCubit auth,
   required bool includeDesignGallery,
 }) => StatefulShellBranch(
   routes: [
     GoRoute(
       path: Routes.settings,
-      // Where the section opens depends on the role: sending an
-      // account without the settings permission to the library
-      // profile would bounce it straight back out, which reads
-      // as the rail row doing nothing at all.
-      redirect: (_, state) => state.uri.path == Routes.settings
-          ? settingsLandingFor(auth.state.role)
-          : null,
+      redirect: (_, state) =>
+          state.uri.path == Routes.settings ? Routes.settingsLibrary : null,
       routes: [
         GoRoute(
           path: Routes.librarySegment,

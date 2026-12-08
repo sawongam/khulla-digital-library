@@ -14,6 +14,10 @@ import 'package:khulla_ui/khulla_ui.dart';
 /// Four, not six: the top of a dashboard is the one place where every figure
 /// has to be readable without a second look, and the fifth tile is always the
 /// one nobody reads.
+///
+/// Three when the library charges no fines. From medium width up the strip
+/// then splits into three equal columns: a fixed four would leave an empty
+/// quarter beside the last tile, which reads as that tile stretched out.
 class DashboardStatsStrip extends StatelessWidget {
   const DashboardStatsStrip({required this.stats, super.key});
 
@@ -22,7 +26,13 @@ class DashboardStatsStrip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // A phone keeps two columns: three figures side by side there are too
+    // narrow to read.
+    final wideColumns = stats.length.clamp(1, 4);
     return AppStatStrip(
+      mediumColumns: wideColumns == 3 ? 3 : 2,
+      expandedColumns: wideColumns,
+      largeColumns: wideColumns,
       tiles: [
         for (final stat in stats)
           AppStatTile(

@@ -3,6 +3,7 @@
 
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:khulla/features/members/domain/models/member.dart';
+import 'package:khulla/shared/domain/activity_window.dart';
 
 part 'member_query.freezed.dart';
 
@@ -19,6 +20,15 @@ abstract class MemberQuery with _$MemberQuery {
     @Default(false) bool owesFines,
     @Default(false) bool suspended,
     @Default(false) bool expiring,
+
+    /// Only members who have not checked anything out or brought anything
+    /// back inside this window, hold nothing now, and joined before it
+    /// opened. Null leaves the filter off.
+    ActivityWindow? inactiveWithin,
+
+    /// Only members with at least this many late loans - returned after the
+    /// due date, or still out past it. Null leaves the filter off.
+    int? lateLoansAtLeast,
     @Default(false) bool archived,
     @Default('createdAt') String sortColumn,
     @Default(false) bool sortAscending,

@@ -11,6 +11,7 @@ import 'package:khulla/features/staff_auth/presentation/auth/cubit/auth_cubit.da
 import 'package:khulla/features/updates/domain/models/update_channel.dart';
 import 'package:khulla/features/updates/presentation/cubit/update_cubit.dart';
 import 'package:khulla/features/updates/presentation/widgets/update_dialog.dart';
+import 'package:khulla/features/users/domain/user_role.dart';
 import 'package:khulla/features/users/presentation/user_labels.dart';
 import 'package:khulla/features/users/presentation/widgets/staff_profile_dialog.dart';
 import 'package:khulla/l10n/l10n.dart';
@@ -71,14 +72,17 @@ class ShellAccountChip extends StatelessWidget {
             label: l10n.shellProfile,
           ),
         ),
-        PopupMenuItem<int>(
-          mouseCursor: SystemMouseCursors.click,
-          onTap: () => context.go(Routes.settingsAppearance),
-          child: _MenuRow(
-            icon: AppIcons.settings,
-            label: l10n.navSettingsAppearance,
+        // Appearance is part of settings: a role that cannot open the
+        // section gets no shortcut into it either.
+        if (staff.role.canView(StaffPermission.settings))
+          PopupMenuItem<int>(
+            mouseCursor: SystemMouseCursors.click,
+            onTap: () => context.go(Routes.settingsAppearance),
+            child: _MenuRow(
+              icon: AppIcons.settings,
+              label: l10n.navSettingsAppearance,
+            ),
           ),
-        ),
         PopupMenuItem<int>(
           mouseCursor: SystemMouseCursors.click,
           onTap: () => context.go(Routes.guide),

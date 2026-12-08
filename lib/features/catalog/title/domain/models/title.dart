@@ -22,6 +22,10 @@ abstract class Title with _$Title {
     required DateTime updatedAt,
     required int copyCount,
     required int availableCount,
+
+    /// Loans of any copy, returned or not, over the title's whole life -
+    /// what "least borrowed" sorts by.
+    @Default(0) int loanCount,
     String? formatCode,
     String? isbn,
     String? publisher,

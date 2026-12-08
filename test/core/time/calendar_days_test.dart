@@ -88,4 +88,39 @@ void main() {
       expect(fine, Money.major(5));
     });
   });
+
+  group('addCalendarMonths', () {
+    test('steps back whole months across a year end', () {
+      expect(
+        addCalendarMonths(DateTime(2026, 2, 15), -6),
+        DateTime(2025, 8, 15),
+      );
+      expect(
+        addCalendarMonths(DateTime(2026, 12, 8), -12),
+        DateTime(2025, 12, 8),
+      );
+    });
+
+    test('clamps to the last day of a shorter month', () {
+      expect(
+        addCalendarMonths(DateTime(2026, 8, 31), -6),
+        DateTime(2026, 2, 28),
+      );
+      expect(
+        addCalendarMonths(DateTime(2028, 8, 31), -6),
+        DateTime(2028, 2, 29),
+      );
+      expect(
+        addCalendarMonths(DateTime(2026, 1, 31), 1),
+        DateTime(2026, 2, 28),
+      );
+    });
+
+    test('drops the time of day', () {
+      expect(
+        addCalendarMonths(DateTime(2026, 3, 8, 23, 30), -1),
+        DateTime(2026, 2, 8),
+      );
+    });
+  });
 }

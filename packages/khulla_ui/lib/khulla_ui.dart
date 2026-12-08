@@ -66,6 +66,7 @@ export 'src/widgets/app_feedback_variant.dart';
 export 'src/widgets/app_field_affix.dart';
 export 'src/widgets/app_field_label.dart';
 export 'src/widgets/app_filter_chip.dart';
+export 'src/widgets/app_filter_menu_chip.dart';
 export 'src/widgets/app_form_divider.dart';
 export 'src/widgets/app_form_modal.dart';
 export 'src/widgets/app_form_row.dart';

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.3.0
+
+What's new:
+- Return a book straight from a member's page
+- Find titles nobody has borrowed lately, or with too many copies
+- Sort titles by how often they are borrowed
+- Find inactive members, and members who often return late
+- Export the title and member lists as CSV
+- Desk assistants no longer see Settings, so theme and language stay put
+- Dashboard figures stay evenly sized when fines are off
+
 ## 1.2.1
 
 What's new:

@@ -101,7 +101,6 @@ class AppRouter {
             reportsBranch(),
             usersBranch(),
             settingsBranch(
-              auth: _auth,
               includeDesignGallery: !_config.isProduction,
             ),
             guideBranch(),
