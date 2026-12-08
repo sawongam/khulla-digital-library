@@ -79,6 +79,8 @@ enum AppErrorReason {
   barcodeInUseByArchivedCopy,
   barcodeRequired,
   restoreTitleFirst,
+  lastTitleFormat,
+  lastMemberType,
 
   // Staff accounts.
   cannotChangeOwnRole,

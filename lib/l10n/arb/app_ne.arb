@@ -738,6 +738,8 @@
   "errorReasonBarcodeRequired": "प्रतिलाई बारकोड चाहिन्छ।",
   "errorReasonRestoreTitleFirst": "पहिले शीर्षक पुनर्स्थापित गर्नुहोस्।",
   "errorReasonCopyHeldForReservation": "त्यो प्रति आरक्षणका लागि छुट्याइएको छ। पहिले आरक्षण रद्द वा पूरा गर्नुहोस्।",
+  "errorReasonLastTitleFormat": "अन्तिम ढाँचा हटाउनुअघि अर्को ढाँचा थप्नुहोस्।",
+  "errorReasonLastMemberType": "अन्तिम सदस्य प्रकार हटाउनुअघि अर्को सदस्य प्रकार थप्नुहोस्।",
   "errorReasonTitleHasCopies": "त्यो शीर्षकका प्रतिहरू अझै छन्, त्यसैले मेटाउन सकिँदैन।",
   "errorReasonTitleHasCopiesOnLoan": "यो शीर्षक अभिलेखमा राख्नुअघि यसका प्रतिहरू फिर्ता गर्नुहोस्।",
   "errorReasonIsbnInvalid": "यो ISBN जस्तो देखिँदैन। यसमा १० वा १३ अङ्क हुनुपर्छ।",

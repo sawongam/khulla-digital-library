@@ -769,6 +769,8 @@
     "errorReasonCopyOnLoan": "That copy is on loan. Return it at the desk first.",
     "errorReasonCopyHasOpenLoan": "This copy is still on loan in the records, although it shows as available. Use Settings, Backup, Check and repair records to fix it.",
     "errorReasonCopyHeldForReservation": "That copy is set aside for a hold. Cancel or fulfil the hold first.",
+    "errorReasonLastTitleFormat": "Add another format before removing the last one.",
+    "errorReasonLastMemberType": "Add another member type before removing the last one.",
     "errorReasonTitleHasCopies": "That title still has copies and cannot be deleted.",
     "errorReasonTitleHasCopiesOnLoan": "Return its copies before archiving this title.",
     "errorReasonIsbnInvalid": "That doesn't look like an ISBN. It should be 10 or 13 digits.",
