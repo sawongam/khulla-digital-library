@@ -79,6 +79,8 @@ extension AppErrorReasonL10n on AppErrorReason {
     AppErrorReason.barcodeInUseByArchivedCopy =>
       l10n.errorReasonBarcodeInUseByArchivedCopy(_arg(args, 0), _arg(args, 1)),
     AppErrorReason.barcodeRequired => l10n.errorReasonBarcodeRequired,
+    AppErrorReason.lastTitleFormat => l10n.errorReasonLastTitleFormat,
+    AppErrorReason.lastMemberType => l10n.errorReasonLastMemberType,
     AppErrorReason.restoreTitleFirst => l10n.errorReasonRestoreTitleFirst,
     AppErrorReason.cannotChangeOwnRole => l10n.errorReasonCannotChangeOwnRole,
     AppErrorReason.cannotDisableOwnAccount => l10n.usersSelfDisableError,

@@ -110,7 +110,6 @@ Thumbs.db
 !.vscode/settings.json
 
 # ── IDE Configuration ─────────────────────────────────────────────────────────
-.cursor/
 .claude/
 CLAUDE.md
 DESIGN.md

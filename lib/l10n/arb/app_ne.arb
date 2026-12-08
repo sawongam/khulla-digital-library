@@ -738,6 +738,8 @@
   "errorReasonBarcodeRequired": "प्रतिलाई बारकोड चाहिन्छ।",
   "errorReasonRestoreTitleFirst": "पहिले शीर्षक पुनर्स्थापित गर्नुहोस्।",
   "errorReasonCopyHeldForReservation": "त्यो प्रति आरक्षणका लागि छुट्याइएको छ। पहिले आरक्षण रद्द वा पूरा गर्नुहोस्।",
+  "errorReasonLastTitleFormat": "अन्तिम ढाँचा हटाउनुअघि अर्को ढाँचा थप्नुहोस्।",
+  "errorReasonLastMemberType": "अन्तिम सदस्य प्रकार हटाउनुअघि अर्को सदस्य प्रकार थप्नुहोस्।",
   "errorReasonTitleHasCopies": "त्यो शीर्षकका प्रतिहरू अझै छन्, त्यसैले मेटाउन सकिँदैन।",
   "errorReasonTitleHasCopiesOnLoan": "यो शीर्षक अभिलेखमा राख्नुअघि यसका प्रतिहरू फिर्ता गर्नुहोस्।",
   "errorReasonIsbnInvalid": "यो ISBN जस्तो देखिँदैन। यसमा १० वा १३ अङ्क हुनुपर्छ।",
@@ -1733,7 +1735,7 @@
   "guideSettingsRulesForwardTitle": "नियम नयाँ सापटीमा लाग्छ, पुरानामा होइन",
   "guideSettingsRulesForwardBody": "सापटी अवधि बदल्दा पहिले नै बाहिर गएको किताबको म्याद सर्दैन। सापटीले जुन सर्तमा दिइएको थियो त्यही राख्छ, र यसैले म्याद भरपर्दो हुन्छ।",
   "guideSettingsAppearanceHeading": "रूपरङ र भाषा",
-  "guideSettingsAppearanceBody": "थिम, रङ र भाषा यही यन्त्रको रोजाइ हो, क्याटलगमा होइन यही कम्प्युटरमा सुरक्षित हुन्छ। स्वतन्त्र रूपमा बदल्नुहोस्: साझा मेसिनमा हरेक इन्स्टलेसनको आफ्नै रहन्छ, र यहाँको केही पनि पुस्तकालयको रेकर्डसम्म पुग्दैन।",
+  "guideSettingsAppearanceBody": "थिम, रङ र भाषा यही यन्त्रको रोजाइ हो, क्याटलगमा होइन यही कम्प्युटरमा सुरक्षित हुन्छ, त्यसैले यहाँ साइन इन गर्ने सबैलाई लागू हुन्छ। यहाँको केही पनि पुस्तकालयको रेकर्डसम्म पुग्दैन। लाइब्रेरियन र प्रशासकले यिनलाई बदल्न सक्छन्; डेस्क सहायक र पढ्ने-मात्र खाताले यो पृष्ठ देख्दैनन्, त्यसैले साझा डेस्क मेसिन जस्तो मिलाइएको थियो त्यस्तै रहन्छ।",
   "guideSettingsBackupHeading": "ब्याकअप र पुनःस्थापना",
   "guideSettingsBackupBody": "यो अनुप्रयोगकै सबैभन्दा महत्त्वपूर्ण स्क्रिन हो। क्याटलग यही कम्प्युटरको फाइल हो, र कम्प्युटर चोरिन, खस्न वा बिग्रिन सक्छ। निर्यात भनेको एउटै फाइलमा पूरै पुस्तकालयको प्रति हो।",
   "guideSettingsBackupStep1Title": "क्याटलग निर्यात गर्नुहोस्",
@@ -1754,5 +1756,20 @@
   "guideSettingsFaq3A": "सानो। दसौँ हजार रेकर्ड भएको पुस्तकालय पनि इमेल गर्न मिल्ने फाइल हुन्छ, किनभने यसमा तस्बिर होइन पाठ हुन्छ।",
   "@guideSettingsFaq3A": {
     "description": "गाइड - सेटिङ र ब्याकअप लेख"
-  }
+  },
+  "commonRemoveFilter": "फिल्टर हटाउनुहोस्",
+  "commonExportedRows": "{count, plural, =1{१ पङ्क्ति निर्यात भयो।} other{{count} पङ्क्ति निर्यात भए।}}",
+  "activityWindowSixMonths": "६ महिना",
+  "activityWindowOneYear": "१ वर्ष",
+  "activityWindowTwoYears": "२ वर्ष",
+  "activityWindowThreeYears": "३ वर्ष",
+  "titlesColumnLoans": "सापटी",
+  "titlesFilterNotBorrowed": "नलगिएका",
+  "titlesFilterNotBorrowedWithin": "{period} देखि नलगिएका",
+  "titlesFilterManyCopies": "प्रतिहरू",
+  "titlesFilterCopiesMoreThan": "{count, plural, =1{१ भन्दा बढी प्रति} other{{count} भन्दा बढी प्रतिहरू}}",
+  "membersFilterInactive": "निष्क्रिय",
+  "membersFilterInactiveFor": "{period} देखि निष्क्रिय",
+  "membersFilterOftenLate": "प्रायः ढिला",
+  "membersFilterLateAtLeast": "{count, plural, =1{१+ ढिला फिर्ता} other{{count}+ ढिला फिर्ता}}"
 }

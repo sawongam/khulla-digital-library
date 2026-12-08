@@ -6,6 +6,7 @@ Everything you need to understand, contribute to, and build on Khulla.
 docs/
 ├── architecture/      How the app is built and why - ADRs and pattern guides
 ├── database/          The data layer explained - schema, migrations, how-to
+├── roadmap/           Requested features, written up for later
 └── contributing/      Setup, conventions, PR flow
 ```
 
@@ -57,6 +58,10 @@ See [`architecture/README.md`](architecture/README.md) for the full index and in
 - [`overview.md`](database/overview.md) - a walkthrough of every database file: what it does, why it's there, how it connects
 - [`guide.md`](database/guide.md) - how to add tables, write queries, run migrations, and remove things safely
 - [`schema.md`](database/schema.md) - the visual schema: generated Mermaid ER diagram (`make db-diagram`)
+
+### `roadmap/`
+
+- [`planned-features.md`](roadmap/planned-features.md) - requested features not yet started (inventory audit, cover art): the need, the proposed shape, open questions
 
 ### `contributing/`
 

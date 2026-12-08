@@ -76,6 +76,19 @@ JOIN member_types mt ON mt.id = m.member_type_id
 EXISTS (SELECT 1 FROM loans l
         WHERE l.member_id = m.id AND l.returned_at IS NULL)''';
 
+  /// Loans that came back after their due date, or are still out past it.
+  ///
+  /// `due_at` is a calendar date and `returned_at` a local timestamp stored
+  /// as ISO-8601 text, so the first ten characters of the return are the day
+  /// it came back. Grace days are not subtracted: a copy back inside the
+  /// grace period owes nothing but was still late, and that is the habit
+  /// this counts. Binds one variable - today, as `YYYY-MM-DD`.
+  static const String _lateLoans = '''
+SELECT COUNT(*) FROM loans l
+WHERE l.member_id = m.id
+  AND ((l.returned_at IS NULL AND l.due_at < ?)
+       OR substr(l.returned_at, 1, 10) > l.due_at)''';
+
   static const String _owesFines = '''
 EXISTS (SELECT 1 FROM fines f
         WHERE f.member_id = m.id AND f.paid + f.waived < f.assessed)''';
@@ -121,6 +134,32 @@ EXISTS (SELECT 1 FROM fines f
         variables.addAll([
           Variable<String>(todaySql),
           Variable<String>(expiringEndSql),
+        ]);
+      }
+
+      final window = query.inactiveWithin;
+      if (window != null) {
+        // Holding a book is activity, however long ago it went out.
+        final since = window.startFrom(today);
+        where.write('''
+ AND m.joined_at < ?
+ AND NOT EXISTS (SELECT 1 FROM loans l
+                 WHERE l.member_id = m.id
+                   AND (l.returned_at IS NULL
+                        OR l.checked_out_at >= ?
+                        OR l.returned_at >= ?))''');
+        variables.addAll([
+          Variable<DateTime>(since),
+          Variable<DateTime>(since),
+          Variable<DateTime>(since),
+        ]);
+      }
+      final lateAtLeast = query.lateLoansAtLeast;
+      if (lateAtLeast != null) {
+        where.write(' AND ($_lateLoans) >= ?');
+        variables.addAll([
+          Variable<String>(todaySql),
+          Variable<int>(lateAtLeast),
         ]);
       }
 

@@ -24,7 +24,13 @@ class AppMenuButton extends StatelessWidget {
   /// The trigger glyph.
   final AppIconSpec icon;
 
-  Future<void> _openMenu(BuildContext context) async {
+  /// Opens [actions] as a menu hanging below the widget [context] belongs
+  /// to - the same popup the button opens, for a trigger that is not an icon
+  /// (a filter chip that offers its choices, say).
+  static Future<void> open(
+    BuildContext context,
+    List<AppMenuAction> actions,
+  ) async {
     final box = context.findRenderObject()! as RenderBox;
     final overlay =
         Overlay.of(context).context.findRenderObject()! as RenderBox;
@@ -63,7 +69,7 @@ class AppMenuButton extends StatelessWidget {
       icon: icon,
       tooltip: tooltip,
       size: AppIconButtonSize.small,
-      onPressed: () => _openMenu(context),
+      onPressed: () => open(context, actions),
     );
   }
 }

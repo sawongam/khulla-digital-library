@@ -9,6 +9,7 @@ import 'package:khulla/core/error/app_exception.dart';
 import 'package:khulla/core/feedback/app_toast.dart';
 import 'package:khulla/core/router/routes.dart';
 import 'package:khulla/features/circulation/fine/domain/models/fine.dart';
+import 'package:khulla/features/circulation/loan/domain/models/loan.dart';
 import 'package:khulla/features/members/presentation/cubit/member_detail_cubit.dart';
 import 'package:khulla/features/members/presentation/cubit/member_detail_state.dart';
 import 'package:khulla/features/members/presentation/pages/charge_fine_dialog.dart';
@@ -121,6 +122,31 @@ class MemberDetailPage extends StatelessWidget {
       await context.read<MemberDetailCubit>().waiveFine(memberId, fine.id);
       if (!context.mounted) return;
       AppToast.success(context, message: l10n.finesWaiveSuccess);
+    } on AppException catch (error) {
+      if (!context.mounted) return;
+      AppToast.error(context, message: error.localizedMessage(l10n));
+    }
+  }
+
+  Future<void> _returnCopy(BuildContext context, Loan loan) async {
+    final l10n = context.l10n;
+    final barcode = loan.barcode;
+    if (barcode == null || barcode.trim().isEmpty) {
+      AppToast.error(context, message: l10n.errorReasonCopyHasNoBarcode);
+      return;
+    }
+    final confirmed = await AppDialog.confirmDestructive(
+      context: context,
+      title: l10n.loansReturn,
+      message: '${l10n.loansReturn} $barcode?',
+      confirmLabel: l10n.returnsConfirm,
+      cancelLabel: l10n.commonCancel,
+    );
+    if (!context.mounted || !confirmed) return;
+    try {
+      await context.read<MemberDetailCubit>().returnCopy(memberId, barcode);
+      if (!context.mounted) return;
+      AppToast.success(context, message: l10n.returnsSuccess);
     } on AppException catch (error) {
       if (!context.mounted) return;
       AppToast.error(context, message: error.localizedMessage(l10n));
@@ -261,6 +287,9 @@ class MemberDetailPage extends StatelessWidget {
           loans: state.openLoans,
           emptyTitle: l10n.memberDetailLoansEmptyTitle,
           emptyBody: l10n.memberDetailLoansEmptyBody,
+          onReturn: canWorkTheDesk
+              ? (loan) => unawaited(_returnCopy(context, loan))
+              : null,
         );
         final historyCard = MemberLoansCard(
           title: l10n.memberDetailHistoryTitle,

@@ -769,6 +769,8 @@
     "errorReasonCopyOnLoan": "That copy is on loan. Return it at the desk first.",
     "errorReasonCopyHasOpenLoan": "This copy is still on loan in the records, although it shows as available. Use Settings, Backup, Check and repair records to fix it.",
     "errorReasonCopyHeldForReservation": "That copy is set aside for a hold. Cancel or fulfil the hold first.",
+    "errorReasonLastTitleFormat": "Add another format before removing the last one.",
+    "errorReasonLastMemberType": "Add another member type before removing the last one.",
     "errorReasonTitleHasCopies": "That title still has copies and cannot be deleted.",
     "errorReasonTitleHasCopiesOnLoan": "Return its copies before archiving this title.",
     "errorReasonIsbnInvalid": "That doesn't look like an ISBN. It should be 10 or 13 digits.",
@@ -1798,7 +1800,7 @@
     "guideSettingsRulesForwardTitle": "Rules apply to new loans, not old ones",
     "guideSettingsRulesForwardBody": "Changing the loan period does not move the due date of a book already out. Loans keep the terms they were issued under, which is what makes a due date something you can stand behind.",
     "guideSettingsAppearanceHeading": "Appearance and language",
-    "guideSettingsAppearanceBody": "Theme, accent colour and language are this device's preference, stored on this computer rather than in the catalogue. Change them freely: on a shared machine each installation keeps its own, and nothing here reaches the library's records.",
+    "guideSettingsAppearanceBody": "Theme, accent colour and language are this device's preference, stored on this computer rather than in the catalogue, so they apply to everyone who signs in on it. Nothing here reaches the library's records. Librarians and administrators can change them; desk assistants and read-only accounts do not see this page, so a shared desk machine stays the way it was set up.",
     "guideSettingsBackupHeading": "Backup and restore",
     "guideSettingsBackupBody": "This is the most important screen in the app. The catalogue is a file on this computer, and a computer can be stolen, dropped or simply fail. An export is a complete copy of the library in one file.",
     "guideSettingsBackupStep1Title": "Export the catalogue",
@@ -1819,5 +1821,92 @@
     "guideSettingsFaq3A": "Small. A library of tens of thousands of records is still a file you can email, because it holds text rather than images.",
     "@guideSettingsFaq3A": {
             "description": "Guide - the settings and backup article"
+    },
+    "commonRemoveFilter": "Remove filter",
+    "@commonRemoveFilter": {
+        "description": "Last entry of a filter chip's menu; turns that filter off"
+    },
+    "commonExportedRows": "{count, plural, =1{1 row exported.} other{{count} rows exported.}}",
+    "@commonExportedRows": {
+        "description": "Toast after a list's CSV export completes",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "activityWindowSixMonths": "6 months",
+    "@activityWindowSixMonths": {
+        "description": "Choice in an 'inactive for' / 'not borrowed in' filter"
+    },
+    "activityWindowOneYear": "1 year",
+    "@activityWindowOneYear": {
+        "description": "Choice in an 'inactive for' / 'not borrowed in' filter"
+    },
+    "activityWindowTwoYears": "2 years",
+    "@activityWindowTwoYears": {
+        "description": "Choice in an 'inactive for' / 'not borrowed in' filter"
+    },
+    "activityWindowThreeYears": "3 years",
+    "@activityWindowThreeYears": {
+        "description": "Choice in an 'inactive for' / 'not borrowed in' filter"
+    },
+    "titlesColumnLoans": "Loans",
+    "@titlesColumnLoans": {
+        "description": "Title list column: how many times any copy has been checked out"
+    },
+    "titlesFilterNotBorrowed": "Not borrowed",
+    "@titlesFilterNotBorrowed": {
+        "description": "Title filter chip at rest: titles nobody has checked out recently"
+    },
+    "titlesFilterNotBorrowedWithin": "Not borrowed in {period}",
+    "@titlesFilterNotBorrowedWithin": {
+        "description": "Title filter chip once a period is chosen",
+        "placeholders": {
+            "period": {
+                "type": "String",
+                "example": "1 year"
+            }
+        }
+    },
+    "titlesFilterManyCopies": "Copies",
+    "@titlesFilterManyCopies": {
+        "description": "Title filter chip at rest: titles holding more than a number of copies"
+    },
+    "titlesFilterCopiesMoreThan": "{count, plural, =1{More than 1 copy} other{More than {count} copies}}",
+    "@titlesFilterCopiesMoreThan": {
+        "description": "Title filter chip and its menu choices",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "membersFilterInactive": "Inactive",
+    "@membersFilterInactive": {
+        "description": "Member filter chip at rest: members with no recent borrowing"
+    },
+    "membersFilterInactiveFor": "Inactive for {period}",
+    "@membersFilterInactiveFor": {
+        "description": "Member filter chip once a period is chosen",
+        "placeholders": {
+            "period": {
+                "type": "String",
+                "example": "1 year"
+            }
+        }
+    },
+    "membersFilterOftenLate": "Often late",
+    "@membersFilterOftenLate": {
+        "description": "Member filter chip at rest: members who return books late"
+    },
+    "membersFilterLateAtLeast": "{count, plural, =1{1+ late return} other{{count}+ late returns}}",
+    "@membersFilterLateAtLeast": {
+        "description": "Member filter chip and its menu choices",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
     }
 }

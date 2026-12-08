@@ -8,6 +8,7 @@ import 'package:khulla/core/database/fts_filter.dart';
 import 'package:khulla/core/error/app_exception.dart';
 import 'package:khulla/core/error/guard.dart';
 import 'package:khulla/core/money/money.dart';
+import 'package:khulla/core/time/calendar_days.dart';
 import 'package:khulla/features/catalog/copy/data/copy_local_data_source.dart';
 import 'package:khulla/features/catalog/copy/data/local_copy_data_source.dart';
 import 'package:khulla/features/catalog/copy/domain/models/copy.dart';
@@ -54,7 +55,10 @@ f.code AS format_code,
  WHERE c.title_id = t.id AND c.archived_at IS NULL) AS copy_count,
 (SELECT COUNT(*) FROM copies c
  WHERE c.title_id = t.id AND c.archived_at IS NULL
-   AND c.status = 'available') AS available_count
+   AND c.status = 'available') AS available_count,
+(SELECT COUNT(*) FROM copies c
+ JOIN loans l ON l.copy_id = c.id
+ WHERE c.title_id = t.id) AS loan_count
 ''';
 
   static const String _hasAvailableCopy = '''
@@ -86,6 +90,28 @@ EXISTS (SELECT 1 FROM copies c
       }
       if (query.availableOnly) {
         where.write(' AND $_hasAvailableCopy');
+      }
+      final window = query.notBorrowedWithin;
+      if (window != null) {
+        // Archived copies count here: a loan of a copy since withdrawn is
+        // still a sign the title is read.
+        final since = window.startFrom(dateOnly(DateTime.now()));
+        where.write('''
+ AND t.created_at < ?
+ AND NOT EXISTS (SELECT 1 FROM copies c
+                 JOIN loans l ON l.copy_id = c.id
+                 WHERE c.title_id = t.id AND l.checked_out_at >= ?)''');
+        variables.addAll([
+          Variable<DateTime>(since),
+          Variable<DateTime>(since),
+        ]);
+      }
+      final copiesMoreThan = query.copiesMoreThan;
+      if (copiesMoreThan != null) {
+        where.write('''
+ AND (SELECT COUNT(*) FROM copies c
+      WHERE c.title_id = t.id AND c.archived_at IS NULL) > ?''');
+        variables.add(Variable<int>(copiesMoreThan));
       }
 
       final order = _orderClause(query);
@@ -129,6 +155,9 @@ LIMIT ? OFFSET ?''';
       'year' => 't.published_year $dir',
       'copies' => 'copy_count $dir',
       'available' => 'available_count $dir',
+      // Ties broken by title so "least borrowed" reads in a stable order
+      // across pages rather than reshuffling the many titles at zero.
+      'loans' => 'loan_count $dir, t.title ASC',
       'title' => 't.title $dir',
       _ => 't.created_at $dir',
     };
@@ -156,6 +185,7 @@ LIMIT ? OFFSET ?''';
     archivedAt: row.readNullable<DateTime>('archived_at'),
     copyCount: row.read<int>('copy_count'),
     availableCount: row.read<int>('available_count'),
+    loanCount: row.read<int>('loan_count'),
   );
 
   @override

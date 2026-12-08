@@ -108,8 +108,14 @@ void main() {
       expect(accessFor(Routes.dashboard), isNull);
     });
 
-    test('the theme is this device, not the library, so nothing guards it', () {
-      expect(accessFor(Routes.settingsAppearance), isNull);
+    test('appearance sits behind settings, so a desk assistant cannot '
+        'retheme a shared machine', () {
+      final access = accessFor(Routes.settingsAppearance)!;
+      expect(access.permission, StaffPermission.settings);
+      expect(access.allows(UserRole.assistant), isFalse);
+      expect(access.allows(UserRole.readOnly), isFalse);
+      expect(access.allows(UserRole.librarian), isTrue);
+      expect(access.allows(UserRole.administrator), isTrue);
     });
 
     test('a nested path answers to its own section, not its parent', () {
@@ -183,28 +189,13 @@ void main() {
         Routes.usersRoles,
         Routes.settingsBackup,
         Routes.settingsLibrary,
+        Routes.settingsAppearance,
       ]) {
         expect(
           accessFor(location)!.allows(UserRole.assistant),
           isFalse,
           reason: 'assistant should be refused $location',
         );
-      }
-    });
-
-    test('settings opens where the role can actually land', () {
-      expect(
-        settingsLandingFor(UserRole.administrator),
-        Routes.settingsLibrary,
-      );
-      expect(settingsLandingFor(UserRole.librarian), Routes.settingsLibrary);
-      // Neither of these can read the library's settings, so sending them to
-      // the profile would bounce them straight back to the dashboard.
-      expect(settingsLandingFor(UserRole.assistant), Routes.settingsAppearance);
-      expect(settingsLandingFor(UserRole.readOnly), Routes.settingsAppearance);
-      for (final role in UserRole.values) {
-        final landing = settingsLandingFor(role);
-        expect(accessFor(landing)?.allows(role) ?? true, isTrue);
       }
     });
   });

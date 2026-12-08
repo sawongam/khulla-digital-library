@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:khulla/core/error/app_exception.dart';
 import 'package:khulla/core/money/money.dart';
+import 'package:khulla/features/catalog/shared/domain/copy_condition.dart';
 import 'package:khulla/features/circulation/fine/domain/models/fine_query.dart';
 import 'package:khulla/features/circulation/loan/domain/models/loan_query.dart';
 import 'package:khulla/features/circulation/shared/domain/circulation_repository.dart';
@@ -101,6 +102,18 @@ class MemberDetailCubit extends Cubit<MemberDetailState> {
   /// Writes off one fine and reloads the member. Rethrows on failure.
   Future<void> waiveFine(String memberId, String fineId) async {
     await _circulation.waiveFine(fineId);
+    if (isClosed) return;
+    await loadMember(memberId);
+  }
+
+  /// Checks one of the member's copies back in from their record, the way the
+  /// loans list does: condition good, any fine assessed as usual. Rethrows on
+  /// failure.
+  Future<void> returnCopy(String memberId, String barcode) async {
+    await _circulation.returnCopy(
+      barcode: barcode.trim(),
+      condition: CopyCondition.good,
+    );
     if (isClosed) return;
     await loadMember(memberId);
   }

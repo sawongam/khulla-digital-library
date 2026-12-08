@@ -117,7 +117,6 @@ List<ShellDestination> shellDestinations(
   UserRole role, {
   bool chargesFines = true,
 }) {
-  final canSeeSettings = role.canView(StaffPermission.settings);
   final canWorkTheDesk = role.canManage(StaffPermission.circulation);
 
   return [
@@ -203,20 +202,19 @@ List<ShellDestination> shellDestinations(
       label: l10n.navSettings,
       icon: AppIcons.settings,
       route: Routes.settings,
+      // The whole section, appearance included: theme, brand colour and
+      // language are saved for the device, so a desk assistant changing them
+      // changes them for everyone who signs in on that machine.
+      permission: StaffPermission.settings,
       children: [
-        if (canSeeSettings) ...[
-          ShellChild(
-            label: l10n.navSettingsLibrary,
-            route: Routes.settingsLibrary,
-          ),
-          ShellChild(
-            label: l10n.navSettingsLoanRules,
-            route: Routes.settingsLoanRules,
-          ),
-        ],
-        // The theme is this device's preference rather than the library's
-        // record, so it stays with every role - including the one that may
-        // change nothing else.
+        ShellChild(
+          label: l10n.navSettingsLibrary,
+          route: Routes.settingsLibrary,
+        ),
+        ShellChild(
+          label: l10n.navSettingsLoanRules,
+          route: Routes.settingsLoanRules,
+        ),
         ShellChild(
           label: l10n.navSettingsAppearance,
           route: Routes.settingsAppearance,
