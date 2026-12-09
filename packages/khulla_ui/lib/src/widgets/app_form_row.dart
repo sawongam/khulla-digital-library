@@ -5,7 +5,8 @@ import 'package:khulla_ui/khulla_ui.dart';
 
 /// {@template app_form_row}
 /// Pair up to three independent fields side by side where the slot is wide
-/// enough, and stack them where it is not.
+/// enough, and stack them where it is not. A phone-sized window asks for more
+/// room per field than a wider one does.
 ///
 /// Pair only fields that are genuinely independent - *Loan period*, *Fine per
 /// day* and *Grace days*, not *Address line 1* and *Address line 2*, where
@@ -31,7 +32,7 @@ class AppFormRow extends StatelessWidget {
   final List<int>? flexes;
 
   /// Slot width below which the fields stack. When null, derived from the
-  /// child count - about 140px per field plus gaps.
+  /// child count - about 140px per field plus gaps, or 200px on a phone.
   final double? stackBelow;
 
   @override
@@ -46,11 +47,16 @@ class AppFormRow extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
+        // A phone's slot is about 340px: two fields would get 170px each,
+        // which cuts an email or an address off mid-word. So there each field
+        // needs 200px, and a row stacks unless the slot really holds them.
+        final perField = context.formFactor.isCompact ? 200 : 140;
         final threshold =
             stackBelow ??
             (children.length <= 1
                 ? 0
-                : children.length * 140 + (children.length - 1) * spacing.sm);
+                : children.length * perField +
+                      (children.length - 1) * spacing.sm);
 
         if (constraints.maxWidth < threshold) {
           return Column(

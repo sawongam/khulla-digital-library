@@ -80,7 +80,9 @@ class AppSectionHeader extends StatelessWidget {
                 SizedBox(height: spacing.xxs),
                 Text(
                   caption,
-                  maxLines: 2,
+                  // A phone wraps a description onto more lines than a window
+                  // does, so it gets one more before being cut.
+                  maxLines: context.formFactor.isCompact ? 3 : 2,
                   overflow: TextOverflow.ellipsis,
                   style: type.body.copyWith(
                     color: context.appColors.mutedForeground,

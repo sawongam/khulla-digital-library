@@ -39,9 +39,11 @@ class _ReturnPageState extends State<ReturnPage> with DisposeBag {
   @override
   void initState() {
     super.initState();
-    // Open the desk ready to scan: no click into the field first.
+    // Open the desk ready to scan: no click into the field first. Not on a
+    // phone, where focus raises the keyboard over the summary before anyone
+    // has chosen to type.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _scanFocus.requestFocus();
+      if (mounted && !context.formFactor.isCompact) _scanFocus.requestFocus();
     });
   }
 

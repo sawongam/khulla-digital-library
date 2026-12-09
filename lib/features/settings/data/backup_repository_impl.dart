@@ -77,11 +77,14 @@ class BackupRepositoryImpl implements BackupRepository {
           // indexed as octet-stream, so the extension alone hides it.
           XTypeGroup(
             label: 'Khulla backup',
-            extensions: ['sqlite'],
+            // `.json` is the web build's backup format; the picker must
+            // offer it or the browser hides the very file web can restore.
+            extensions: ['sqlite', 'json'],
             mimeTypes: [
               'application/vnd.sqlite3',
               'application/x-sqlite3',
               'application/octet-stream',
+              'application/json',
             ],
           ),
         ],

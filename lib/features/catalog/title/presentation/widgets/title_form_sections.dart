@@ -89,13 +89,14 @@ class TitleFormBibliographicSection extends StatelessWidget {
             ),
           ],
         ),
+        _IsbnField(
+          controller: isbn,
+          isLookingUp: isLookingUpIsbn,
+          onLookUp: onLookUpIsbn,
+        ),
         AppFormRow(
+          flexes: const [3, 2],
           children: [
-            _IsbnField(
-              controller: isbn,
-              isLookingUp: isLookingUpIsbn,
-              onLookUp: onLookUpIsbn,
-            ),
             AppTextField(
               label: l10n.fieldPublisher,
               controller: publisher,
@@ -176,9 +177,12 @@ class _IsbnField extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final spacing = context.appSpacing;
-    final size = context.appMetrics.fieldHeight >= 44
-        ? AppButtonSize.medium
-        : AppButtonSize.small;
+    // A single-line AppTextField draws 4px shorter than its fieldHeight box
+    // (the dropdown subtracts the same 4), sitting at the top of it. The
+    // button takes that drawn height and the 4px is left below it, so both
+    // share a top and a bottom edge.
+    final fieldHeight = context.appMetrics.fieldHeight;
+    const boxSlack = 4.0;
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
@@ -195,13 +199,18 @@ class _IsbnField extends StatelessWidget {
           listenable: controller,
           builder: (context, _) => Tooltip(
             message: l10n.isbnLookUpTooltip,
-            child: AppButton(
-              variant: AppButtonVariant.secondary,
-              size: size,
-              icon: AppIcons.search,
-              isLoading: isLookingUp,
-              onPressed: controller.text.trim().isEmpty ? null : onLookUp,
-              child: Text(l10n.isbnLookUp),
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: boxSlack),
+              child: SizedBox(
+                height: fieldHeight - boxSlack,
+                child: AppButton(
+                  variant: AppButtonVariant.secondary,
+                  icon: AppIcons.search,
+                  isLoading: isLookingUp,
+                  onPressed: controller.text.trim().isEmpty ? null : onLookUp,
+                  child: Text(l10n.isbnLookUp),
+                ),
+              ),
             ),
           ),
         ),
