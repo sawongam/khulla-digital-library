@@ -73,70 +73,117 @@ class AppStatTile extends StatelessWidget {
     final captionText = caption;
     final delta = trend;
 
-    final body = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
+    // Two tiles share a phone's width, so a label like *Fines outstanding*
+    // has no room beside the glyph. On a phone the glyph moves down beside
+    // the figure and the label takes the full width, wrapping only when even
+    // that is not enough; wider windows keep the layout the tile was drawn
+    // for.
+    final compact = context.formFactor.isCompact;
+    final mark = glyph == null
+        ? null
+        : AppIcon(
+            glyph,
+            size: context.appMetrics.icon,
+            color: tone.foreground(context),
+          );
+
+    final heading = Row(
+      crossAxisAlignment: compact
+          ? CrossAxisAlignment.start
+          : CrossAxisAlignment.center,
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: context.appTextStyles.label.copyWith(
-                  color: colors.ink500,
-                ),
-              ),
+        Expanded(
+          child: Text(
+            label,
+            maxLines: compact ? 2 : 1,
+            overflow: TextOverflow.ellipsis,
+            style: context.appTextStyles.label.copyWith(
+              color: colors.ink500,
             ),
-            if (glyph != null) ...[
-              SizedBox(width: spacing.xs),
-              AppIcon(
-                glyph,
-                size: context.appMetrics.icon,
-                color: tone.foreground(context),
-              ),
-            ],
-          ],
+          ),
         ),
-        SizedBox(height: spacing.xs),
-        if (isLoading)
-          const AppSkeleton(width: 96, height: 30)
-        else
-          Text(
+        if (mark != null && !compact) ...[SizedBox(width: spacing.xs), mark],
+      ],
+    );
+
+    final figure = isLoading
+        ? const AppSkeleton(width: 96, height: 30)
+        : Text(
             value,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: context.appTextStyles.displaySmall.copyWith(
               color: colors.ink100,
             ),
-          ),
-        if (delta != null || captionText != null) ...[
-          SizedBox(height: spacing.xs),
+          );
+
+    final body = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        heading,
+        SizedBox(height: spacing.xs),
+        if (compact && mark != null)
           Row(
             children: [
-              if (delta != null) ...[
-                AppTrendPill(
-                  label: delta,
-                  value: trendValue,
-                  inverted: trendInverted,
-                  dense: true,
-                ),
-                SizedBox(width: spacing.xs),
-              ],
-              if (captionText != null)
-                Expanded(
-                  child: Text(
+              Expanded(child: figure),
+              SizedBox(width: spacing.xs),
+              mark,
+            ],
+          )
+        else
+          figure,
+        if (delta != null || captionText != null) ...[
+          SizedBox(height: spacing.xs),
+          if (compact)
+            // The pill and its caption rarely fit side by side in half a
+            // phone; the caption drops under the pill instead of shrinking.
+            Wrap(
+              spacing: spacing.xs,
+              runSpacing: spacing.xxs,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                if (delta != null)
+                  AppTrendPill(
+                    label: delta,
+                    value: trendValue,
+                    inverted: trendInverted,
+                    dense: true,
+                  ),
+                if (captionText != null)
+                  Text(
                     captionText,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                     style: context.appTextStyles.body.copyWith(
                       color: colors.mutedForeground,
                     ),
                   ),
-                ),
-            ],
-          ),
+              ],
+            )
+          else
+            Row(
+              children: [
+                if (delta != null) ...[
+                  AppTrendPill(
+                    label: delta,
+                    value: trendValue,
+                    inverted: trendInverted,
+                    dense: true,
+                  ),
+                  SizedBox(width: spacing.xs),
+                ],
+                if (captionText != null)
+                  Expanded(
+                    child: Text(
+                      captionText,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.appTextStyles.body.copyWith(
+                        color: colors.mutedForeground,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
         ],
       ],
     );

@@ -22,25 +22,40 @@ class DashboardUsageCard extends StatelessWidget {
     final l10n = context.l10n;
     final spacing = context.appSpacing;
 
+    final compact = context.formFactor.isCompact;
+    final legend = Wrap(
+      spacing: spacing.sm,
+      children: [
+        AppLegendDot(
+          label: series.first.name,
+          tone: series.first.tone,
+          dense: true,
+        ),
+        AppLegendDot(
+          label: series.last.name,
+          tone: series.last.tone,
+          dense: true,
+        ),
+      ],
+    );
+    final chart = AppBarChart(series: series, highlightIndex: 4);
+
+    // On a phone the legend beside the heading squeezes the title and its
+    // subtitle into a narrow column, so it moves above the chart instead.
     return DashboardSectionCard(
       title: l10n.dashboardUsageTitle,
       subtitle: l10n.dashboardUsageSubtitle,
-      trailing: Wrap(
-        spacing: spacing.sm,
-        children: [
-          AppLegendDot(
-            label: series.first.name,
-            tone: series.first.tone,
-            dense: true,
-          ),
-          AppLegendDot(
-            label: series.last.name,
-            tone: series.last.tone,
-            dense: true,
-          ),
-        ],
-      ),
-      child: AppBarChart(series: series, highlightIndex: 4),
+      trailing: compact ? null : legend,
+      child: compact
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                legend,
+                SizedBox(height: spacing.sm),
+                chart,
+              ],
+            )
+          : chart,
     );
   }
 }

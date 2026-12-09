@@ -42,12 +42,31 @@ class AppToolbar extends StatelessWidget {
       builder: (context, constraints) {
         final stacked = constraints.maxWidth < searchWidth + 240;
 
-        final filterRow = Wrap(
-          spacing: spacing.xs,
-          runSpacing: spacing.xs,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: filters,
-        );
+        // A phone has seven chips and no room to wrap them: three rows of
+        // filters would push the first record below the fold. They sit in one
+        // row that scrolls sideways, with the last chip allowed to peek past
+        // the page margin so it reads as scrollable.
+        final scrolling = stacked && context.formFactor.isCompact;
+
+        final filterRow = scrolling
+            ? SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                clipBehavior: Clip.none,
+                child: Row(
+                  children: [
+                    for (final (index, filter) in filters.indexed) ...[
+                      if (index > 0) SizedBox(width: spacing.xs),
+                      filter,
+                    ],
+                  ],
+                ),
+              )
+            : Wrap(
+                spacing: spacing.xs,
+                runSpacing: spacing.xs,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: filters,
+              );
         final actionRow = Wrap(
           spacing: spacing.xs,
           runSpacing: spacing.xs,
