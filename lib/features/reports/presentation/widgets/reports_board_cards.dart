@@ -19,28 +19,43 @@ class ReportsCirculationCard extends StatelessWidget {
     final l10n = context.l10n;
     final spacing = context.appSpacing;
 
+    final compact = context.formFactor.isCompact;
+    final legend = Wrap(
+      spacing: spacing.sm,
+      children: [
+        AppLegendDot(
+          label: l10n.reportsStatBorrowed,
+          tone: AppStatusTone.brand,
+          dense: true,
+        ),
+        AppLegendDot(
+          label: l10n.reportsStatReturned,
+          tone: AppStatusTone.success,
+          dense: true,
+        ),
+      ],
+    );
+    final chart = AppBarChart(
+      series: summary.circulationSeries(l10n),
+      height: 240,
+    );
+
+    // Beside the heading the legend leaves a phone's title a third of the
+    // row, so there it moves above the chart it explains.
     return SectionCard(
       title: l10n.reportsCirculationTitle,
       subtitle: l10n.reportsCirculationSubtitle,
-      trailing: Wrap(
-        spacing: spacing.sm,
-        children: [
-          AppLegendDot(
-            label: l10n.reportsStatBorrowed,
-            tone: AppStatusTone.brand,
-            dense: true,
-          ),
-          AppLegendDot(
-            label: l10n.reportsStatReturned,
-            tone: AppStatusTone.success,
-            dense: true,
-          ),
-        ],
-      ),
-      child: AppBarChart(
-        series: summary.circulationSeries(l10n),
-        height: 240,
-      ),
+      trailing: compact ? null : legend,
+      child: compact
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                legend,
+                SizedBox(height: spacing.sm),
+                chart,
+              ],
+            )
+          : chart,
     );
   }
 }

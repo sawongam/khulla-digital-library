@@ -30,3 +30,18 @@ int daysBetween(DateTime from, DateTime to) => DateTime.utc(
 /// local midnight.
 DateTime addCalendarDays(DateTime from, int days) =>
     DateTime(from.year, from.month, from.day + days);
+
+/// The calendar date [months] months after [from] (before it when negative),
+/// at local midnight.
+///
+/// The day is clamped to the target month's last day rather than rolling
+/// over: six months before 31 August is 28 February, not 3 March.
+DateTime addCalendarMonths(DateTime from, int months) {
+  final firstOfTarget = DateTime(from.year, from.month + months);
+  final lastDay = DateTime(firstOfTarget.year, firstOfTarget.month + 1, 0).day;
+  return DateTime(
+    firstOfTarget.year,
+    firstOfTarget.month,
+    from.day > lastDay ? lastDay : from.day,
+  );
+}

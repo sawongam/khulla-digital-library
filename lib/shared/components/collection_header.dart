@@ -57,15 +57,22 @@ class CollectionHeader extends StatelessWidget {
     final label = actionLabel;
     final tooltip = menuTooltip;
 
+    final compact = context.formFactor.isCompact;
+
+    // On a phone the top bar directly above already names the page, and the
+    // title here repeats it a few pixels lower. Only the supporting line
+    // stays; wider windows keep the full heading.
     final heading = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          title,
-          style: context.appTextStyles.title.copyWith(color: colors.ink100),
-        ),
-        const SizedBox(height: 2),
+        if (!compact) ...[
+          Text(
+            title,
+            style: context.appTextStyles.title.copyWith(color: colors.ink100),
+          ),
+          const SizedBox(height: 2),
+        ],
         Text(
           subtitle,
           style: context.appTextStyles.body.copyWith(
@@ -94,7 +101,7 @@ class CollectionHeader extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         if (lead != null) ...[lead, SizedBox(height: spacing.sm)],
-        if (context.formFactor.isCompact) ...[
+        if (compact) ...[
           heading,
           if (actions.isNotEmpty) ...[
             SizedBox(height: spacing.sm),

@@ -137,7 +137,7 @@ class ReferenceDataRepositoryImpl implements ReferenceDataRepository {
   Future<void> removeFormat(String id) async {
     final formats = await findActiveFormats();
     if (formats.length <= 1) {
-      throw const ConflictException();
+      throw const ConflictException.because(AppErrorReason.lastTitleFormat);
     }
     final exists = formats.any((format) => format.id == id);
     if (!exists) {
@@ -213,7 +213,7 @@ class ReferenceDataRepositoryImpl implements ReferenceDataRepository {
   Future<void> removeMemberType(String id) async {
     final types = await findActiveMemberTypes();
     if (types.length <= 1) {
-      throw const ConflictException();
+      throw const ConflictException.because(AppErrorReason.lastMemberType);
     }
     final exists = types.any((type) => type.id == id);
     if (!exists) {

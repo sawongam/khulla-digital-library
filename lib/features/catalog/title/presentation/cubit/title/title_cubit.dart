@@ -6,9 +6,11 @@ import 'dart:async';
 import 'package:bloc/bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:khulla/core/error/app_exception.dart';
+import 'package:khulla/features/catalog/title/domain/models/title.dart';
 import 'package:khulla/features/catalog/title/domain/models/title_query.dart';
 import 'package:khulla/features/catalog/title/domain/title_repository.dart';
 import 'package:khulla/features/catalog/title/presentation/cubit/title/title_state.dart';
+import 'package:khulla/shared/domain/activity_window.dart';
 import 'package:khulla/shared/models/load_status.dart';
 
 /// The titles list: search, filters, sort and pagination.
@@ -71,6 +73,33 @@ class TitleCubit extends Cubit<TitleState> {
       ),
     );
     unawaited(loadTitles());
+  }
+
+  void notBorrowedWithinChanged(ActivityWindow? window) {
+    emit(
+      state.copyWith(
+        query: state.query.copyWith(notBorrowedWithin: window, offset: 0),
+      ),
+    );
+    unawaited(loadTitles());
+  }
+
+  void copiesMoreThanChanged(int? count) {
+    emit(
+      state.copyWith(
+        query: state.query.copyWith(copiesMoreThan: count, offset: 0),
+      ),
+    );
+    unawaited(loadTitles());
+  }
+
+  /// Every title the current filters and sort match, not just this page -
+  /// what the list's CSV export writes. Rethrows: the caller awaits the rows.
+  Future<List<Title>> loadTitlesForExport() async {
+    final result = await _repository.findTitles(
+      state.query.copyWith(offset: 0, limit: -1),
+    );
+    return result.items;
   }
 
   void archivedChanged(bool value) {

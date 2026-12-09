@@ -3,10 +3,10 @@
 COMMIT_MSG_FILE=$1
 COMMIT_MSG=$(cat "$COMMIT_MSG_FILE")
 
-if ! echo "$COMMIT_MSG" | grep -qE '^(feat|fix|chore|refactor|sync|ci|docs)(\([a-zA-Z0-9_-]+\))?: .+'; then
+if ! echo "$COMMIT_MSG" | grep -qE '^(feat|fix|perf|refactor|style|test|docs|chore|ci|sync)(\([a-zA-Z0-9_-]+\))?: .+'; then
   echo "Error: Commit message does not follow the standard convention."
   echo "Use: type(scope): message"
-  echo "Types: feat, fix, chore, refactor, sync, ci"
+  echo "Types: feat, fix, perf, refactor, style, test, docs, chore, ci, sync"
   exit 1
 fi
 

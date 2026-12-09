@@ -287,7 +287,8 @@ class _FilterBand extends StatelessWidget {
 
     final label = Text(
       count,
-      maxLines: 1,
+      // A longer line - the fines page's - wraps on a phone, not on a window.
+      maxLines: context.formFactor.isCompact ? 2 : 1,
       overflow: TextOverflow.ellipsis,
       style: context.appTextStyles.body.copyWith(
         color: context.appColors.mutedForeground,

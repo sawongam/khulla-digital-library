@@ -53,10 +53,12 @@ RouteAccess? accessFor(String location) {
   if (under(Routes.settingsBackup)) {
     return const RouteAccess(StaffPermission.backup, PermissionLevel.view);
   }
-  // The theme is this device's preference, not the library's record, and the
-  // gallery is a development surface the release build never registers.
-  // Neither is settings data, so neither sits behind the settings permission.
-  if (under(Routes.settingsAppearance) || under(Routes.settingsDesignSystem)) {
+  // The gallery is a development surface the release build never registers,
+  // so it sits behind nothing. Appearance does sit behind settings: theme,
+  // brand colour and language are saved for the whole device, and on a
+  // shared desk machine a student assistant changing them changes them for
+  // everyone who signs in after.
+  if (under(Routes.settingsDesignSystem)) {
     return null;
   }
   if (under(Routes.settings)) {
@@ -84,14 +86,3 @@ RouteAccess? accessFor(String location) {
   // location redirects to, so gating it would be a redirect loop.
   return null;
 }
-
-/// Where [role] lands when it opens `/settings` itself.
-///
-/// The section's own redirect cannot be a constant: a role without the
-/// settings permission would be sent to the library profile and bounced
-/// straight back out, which reads as the rail row doing nothing. Appearance
-/// is the floor - every role may theme its own device.
-String settingsLandingFor(UserRole role) =>
-    role.canView(StaffPermission.settings)
-    ? Routes.settingsLibrary
-    : Routes.settingsAppearance;

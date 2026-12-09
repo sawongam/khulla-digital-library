@@ -7,8 +7,10 @@ import 'package:bloc/bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:khulla/core/error/app_exception.dart';
 import 'package:khulla/features/members/domain/member_repository.dart';
+import 'package:khulla/features/members/domain/models/member.dart';
 import 'package:khulla/features/members/domain/models/member_query.dart';
 import 'package:khulla/features/members/presentation/cubit/member_state.dart';
+import 'package:khulla/shared/domain/activity_window.dart';
 import 'package:khulla/shared/models/load_status.dart';
 
 /// The members list: search, filters, sort and pagination.
@@ -86,6 +88,33 @@ class MemberCubit extends Cubit<MemberState> {
       ),
     );
     unawaited(loadMembers());
+  }
+
+  void inactiveWithinChanged(ActivityWindow? window) {
+    emit(
+      state.copyWith(
+        query: state.query.copyWith(inactiveWithin: window, offset: 0),
+      ),
+    );
+    unawaited(loadMembers());
+  }
+
+  void lateLoansAtLeastChanged(int? count) {
+    emit(
+      state.copyWith(
+        query: state.query.copyWith(lateLoansAtLeast: count, offset: 0),
+      ),
+    );
+    unawaited(loadMembers());
+  }
+
+  /// Every member the current filters and sort match, not just this page -
+  /// what the list's CSV export writes. Rethrows: the caller awaits the rows.
+  Future<List<Member>> loadMembersForExport() async {
+    final result = await _repository.findMembers(
+      state.query.copyWith(offset: 0, limit: -1),
+    );
+    return result.items;
   }
 
   void archivedChanged(bool value) {

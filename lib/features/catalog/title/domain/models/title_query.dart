@@ -3,6 +3,7 @@
 
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:khulla/features/catalog/title/domain/models/title.dart';
+import 'package:khulla/shared/domain/activity_window.dart';
 
 part 'title_query.freezed.dart';
 
@@ -17,6 +18,15 @@ abstract class TitleQuery with _$TitleQuery {
     @Default('') String search,
     String? formatId,
     @Default(false) bool availableOnly,
+
+    /// Only titles no copy of which has been checked out inside this window
+    /// - and that were in the catalogue before it opened, so a title added
+    /// last week is not "unused". Null leaves the filter off.
+    ActivityWindow? notBorrowedWithin,
+
+    /// Only titles holding more than this many copies on the shelf
+    /// (archived copies do not count). Null leaves the filter off.
+    int? copiesMoreThan,
     @Default(false) bool archived,
     @Default('createdAt') String sortColumn,
     @Default(false) bool sortAscending,

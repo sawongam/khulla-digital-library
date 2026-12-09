@@ -73,7 +73,20 @@ class BackupRepositoryImpl implements BackupRepository {
     () async {
       final picked = await openFile(
         acceptedTypeGroups: const [
-          XTypeGroup(label: 'Khulla backup', extensions: ['sqlite']),
+          // Android filters by MIME type, and a `.sqlite` file is often
+          // indexed as octet-stream, so the extension alone hides it.
+          XTypeGroup(
+            label: 'Khulla backup',
+            // `.json` is the web build's backup format; the picker must
+            // offer it or the browser hides the very file web can restore.
+            extensions: ['sqlite', 'json'],
+            mimeTypes: [
+              'application/vnd.sqlite3',
+              'application/x-sqlite3',
+              'application/octet-stream',
+              'application/json',
+            ],
+          ),
         ],
       );
       if (picked == null) return false;

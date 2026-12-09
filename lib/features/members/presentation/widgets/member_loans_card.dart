@@ -25,6 +25,7 @@ class MemberLoansCard extends StatelessWidget {
     required this.emptyTitle,
     required this.emptyBody,
     this.isHistory = false,
+    this.onReturn,
     super.key,
   });
 
@@ -34,6 +35,10 @@ class MemberLoansCard extends StatelessWidget {
   final String emptyTitle;
   final String emptyBody;
   final bool isHistory;
+
+  /// Checks one copy back in from this card. Null hides the action - on the
+  /// history card, and for a role that cannot work the desk.
+  final void Function(Loan loan)? onReturn;
 
   @override
   Widget build(BuildContext context) {
@@ -120,6 +125,17 @@ class MemberLoansCard extends StatelessWidget {
                     tone: loan.status.tone,
                   ),
                 ),
+                if (onReturn case final returnLoan? when !isHistory)
+                  AppTableColumn<Loan>(
+                    id: 'actions',
+                    label: l10n.commonActions,
+                    flex: 2,
+                    alignment: Alignment.centerRight,
+                    cellBuilder: (context, loan) => AppTextButton(
+                      onPressed: () => returnLoan(loan),
+                      child: Text(l10n.loansReturn),
+                    ),
+                  ),
               ],
             ),
     );
