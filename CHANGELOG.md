@@ -10,6 +10,8 @@ What's new:
 - Export the title and member lists as CSV
 - Desk assistants no longer see Settings, so theme and language stay put
 - Dashboard figures stay evenly sized when fines are off
+- Layouts adapt to phone screens
+- Restore JSON backups on the web
 
 ## 1.2.1
 
