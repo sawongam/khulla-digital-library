@@ -89,6 +89,9 @@ extension AppErrorReasonL10n on AppErrorReason {
     AppErrorReason.passwordTooLong => l10n.errorReasonPasswordTooLong,
     AppErrorReason.labelSheetPrintFailed =>
       l10n.errorReasonLabelSheetPrintFailed,
+    AppErrorReason.importFileUnreadable => l10n.errorReasonImportFileUnreadable,
+    AppErrorReason.importFileOldExcel => l10n.errorReasonImportFileOldExcel,
+    AppErrorReason.importFileEmpty => l10n.errorReasonImportFileEmpty,
     AppErrorReason.notABackup => l10n.errorReasonNotABackup,
     AppErrorReason.backupVersionMismatch =>
       l10n.errorReasonBackupVersionMismatch,

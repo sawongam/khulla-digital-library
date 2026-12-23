@@ -46,6 +46,11 @@ dependencies:
   crypto: ^3.0.7
   file_selector: ^1.0.3
 
+  # Reading the .xlsx files a bulk import takes: a zip of XML parts. Both
+  # were already resolved transitively through `pdf`.
+  archive: ^4.0.9
+  xml: ^7.0.1
+
   # System share sheet on Android/iOS, where `file_selector`'s
   # `getSaveLocation` is not implemented (throws UnimplementedError).
   # Export helpers in `lib/core/files/` write to a temp file and share it.

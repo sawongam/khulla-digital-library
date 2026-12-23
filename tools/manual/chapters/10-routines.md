@@ -19,6 +19,7 @@ Checklists to print and pin by the desk. Change them to suit your library.
 | The book they want is out | **Circulation → Reservations → Place a hold**. |
 | Someone pays a fine | Open the member, then **Collect payment** on the fine. |
 | A new member joins | **Members → Add a member**. |
+| You have a list of books in a spreadsheet | [Import it](05-catalogue.md#importing-a-list-from-a-spreadsheet) from **Catalogue → Titles → Import**. |
 | New books arrive | **Catalogue → Titles**: search, then add the title or add copies to it. Then print labels. |
 | A borrower lost or damaged a book | Follow [A borrower lost a book](07-circulation.md#a-borrower-lost-a-book). |
 | A returned book has a hold | Put it on the hold shelf and tell the member it's ready. |

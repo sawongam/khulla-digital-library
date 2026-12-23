@@ -24,7 +24,9 @@ Future<SavedTextFile?> saveCsvFile({
   required List<String> header,
   required List<List<String>> rows,
 }) async {
-  final buffer = StringBuffer()..writeln(_csvRow(header));
+  // Excel takes a CSV for the Windows code page unless it opens with a byte
+  // order mark, which turns every Nepali title into gibberish.
+  final buffer = StringBuffer('\uFEFF')..writeln(_csvRow(header));
   for (final row in rows) {
     buffer.writeln(_csvRow(row));
   }

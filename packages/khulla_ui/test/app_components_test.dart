@@ -13,6 +13,41 @@ Widget _host(Widget child, {Size size = const Size(1400, 900)}) => MediaQuery(
 );
 
 void main() {
+  group('AppToolbar', () {
+    for (final width in [360.0, 640.0, 790.0, 860.0, 1100.0]) {
+      testWidgets('three actions leave the filters room at $width', (
+        tester,
+      ) async {
+        await tester.pumpWidget(
+          _host(
+            SizedBox(
+              width: width,
+              child: AppToolbar(
+                search: const TextField(),
+                filters: [
+                  for (final label in ['Archived', 'Available', 'Not used'])
+                    AppFilterChip(
+                      label: label,
+                      icon: AppIcons.clock,
+                      selected: false,
+                      onSelected: (_) {},
+                    ),
+                ],
+                actions: [
+                  for (final label in ['Clear', 'Import', 'Export'])
+                    AppTextButton(onPressed: () {}, child: Text(label)),
+                ],
+              ),
+            ),
+            size: Size(width, 900),
+          ),
+        );
+
+        expect(tester.takeException(), isNull);
+      });
+    }
+  });
+
   group('AppButton', () {
     testWidgets('defaults to the 40px size', (tester) async {
       await tester.pumpWidget(

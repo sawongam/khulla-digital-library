@@ -52,6 +52,30 @@ If Khulla can't find the book, or you're offline, fill the fields in by hand. Ma
 > [!TIP]
 > When you have a pile of identical books, set **Initial copies** to the number in the pile. Khulla creates them all at once with consecutive barcodes, and you can print all their labels together.
 
+## Importing a list from a spreadsheet
+
+**Catalogue → Titles → Import**
+
+If your books are already in Excel, Google Sheets or another spreadsheet, bring them all in at once instead of typing them. Khulla reads Excel files (`.xlsx`) and CSV files. From Google Sheets, use **File → Download** and pick either one.
+
+1. **Prepare the file.** Keep one row of column names above the books. Your own names are fine. **Get a template** saves an empty file with every column Khulla can use.
+2. **Choose a file.** Khulla opens it and matches the columns it recognises.
+3. **Match your columns.** Check each match, and pick the column yourself where Khulla didn't. Only **Title** is required. Columns listed under *Not imported* are left out, because Khulla has nowhere to keep them.
+4. **Check before you import.** You see how many titles and copies will be added, the first few books, and the rows that need a look. Nothing has been saved yet.
+5. Press **Import**.
+
+There are two ways to record several copies of a book:
+
+- a **Number of copies** column, or
+- one row for each copy, as in an accession register. Rows for the same book become one title with several copies.
+
+If your books already carry accession numbers, match that column to **Accession number**. Each number becomes the copy's barcode. Copies without one get the next barcode automatically.
+
+Rows with no title are skipped, and so are books that are already in the catalogue. That makes it safe to correct a file and import it again: only what is new is added. It doesn't change books you imported earlier, so edit those in Khulla.
+
+> [!TIP]
+> Export a backup before a large import. If you matched the wrong columns, restoring it is quicker than correcting hundreds of titles. See [Backups](09-backups.md).
+
 ## The titles list
 
 Each row shows the title, author, ISBN, publisher, year, how many copies are on the shelf out of how many you own, and how many times it has been borrowed.

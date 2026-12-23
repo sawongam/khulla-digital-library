@@ -1908,5 +1908,251 @@
                 "type": "int"
             }
         }
-    }
+    },
+    "errorReasonImportFileUnreadable": "That file could not be read. Choose an Excel (.xlsx) or CSV file.",
+    "errorReasonImportFileOldExcel": "That is an older Excel file, or one with a password. Open it in Excel, choose Save As, pick Excel Workbook (.xlsx) without a password, then try again.",
+    "errorReasonImportFileEmpty": "That file has no rows in it.",
+    "titleImportAction": "Import",
+    "@titleImportAction": {
+        "description": "Titles toolbar button that opens the bulk import"
+    },
+    "titleImportHeading": "Import books from a spreadsheet",
+    "titleImportIntro": "Bring in your whole book list at once from an Excel or CSV file. Nothing is saved until you have checked it.",
+    "titleImportTipHeadings": "Keep one row of column names above the books. You can use your own names.",
+    "titleImportTipTitle": "Only the title is required. Fill in whatever else you have.",
+    "titleImportTipCopies": "For several copies of a book, use a Copies column, or one row per copy with its accession number.",
+    "titleImportTemplate": "Get a template",
+    "@titleImportTemplate": {
+        "description": "Saves an empty CSV with the column names the import knows"
+    },
+    "titleImportTemplateFilename": "book-list-template",
+    "@titleImportTemplateFilename": {
+        "description": "File name, without extension, of the import template"
+    },
+    "titleImportTemplateSaved": "Template saved.",
+    "titleImportChooseFile": "Choose a file",
+    "titleImportChooseAnother": "Choose another file",
+    "titleImportSheet": "Sheet",
+    "@titleImportSheet": {
+        "description": "Picker for which sheet of the workbook to import"
+    },
+    "titleImportColumnsHeading": "Match your columns",
+    "titleImportColumnsBody": "Khulla matched the columns it recognised. Check them, and choose the rest yourself.",
+    "titleImportNotInFile": "Not in my file",
+    "@titleImportNotInFile": {
+        "description": "Column picker choice: the spreadsheet has no such column"
+    },
+    "titleImportColumnNamed": "{letter}: {heading}",
+    "@titleImportColumnNamed": {
+        "description": "Column picker choice: the spreadsheet letter and the heading",
+        "placeholders": {
+            "letter": {
+                "type": "String",
+                "example": "B"
+            },
+            "heading": {
+                "type": "String",
+                "example": "Author"
+            }
+        }
+    },
+    "titleImportColumnUnnamed": "Column {letter}",
+    "@titleImportColumnUnnamed": {
+        "description": "Column picker choice for a column with no heading",
+        "placeholders": {
+            "letter": {
+                "type": "String",
+                "example": "B"
+            }
+        }
+    },
+    "titleImportDefaultFormat": "Format when the file does not say",
+    "titleImportUnusedColumns": "Not imported: {columns}",
+    "@titleImportUnusedColumns": {
+        "description": "Lists the spreadsheet columns no field uses",
+        "placeholders": {
+            "columns": {
+                "type": "String",
+                "example": "Subject, Donor"
+            }
+        }
+    },
+    "titleImportFieldTitle": "Title",
+    "titleImportFieldAuthor": "Author",
+    "titleImportFieldIsbn": "ISBN",
+    "titleImportFieldCopies": "Number of copies",
+    "titleImportFieldBarcode": "Accession number",
+    "@titleImportFieldBarcode": {
+        "description": "The number already on the book; becomes the copy barcode"
+    },
+    "titleImportFieldShelf": "Shelf location",
+    "titleImportFieldPublisher": "Publisher",
+    "titleImportFieldYear": "Year published",
+    "titleImportFieldEdition": "Edition",
+    "titleImportFieldLanguage": "Language",
+    "titleImportFieldPages": "Pages",
+    "titleImportFieldFormat": "Format",
+    "titleImportFieldCost": "Replacement cost",
+    "titleImportFieldDescription": "Description",
+    "titleImportPreviewHeading": "Check before you import",
+    "titleImportPreviewBody": "The first books, as they will be saved.",
+    "titleImportStatTitles": "New titles",
+    "titleImportStatCopies": "Copies",
+    "titleImportStatSkipped": "Rows skipped",
+    "titleImportNothing": "There is nothing new to import from this sheet.",
+    "titleImportNeedsTitle": "Choose the column that holds the titles to continue.",
+    "titleImportIssuesHeading": "Rows to check",
+    "titleImportIssuesBody": "You can import now and correct these later, or fix the file and choose it again.",
+    "titleImportIssuesMore": "{count, plural, =1{And 1 more.} other{And {count} more.}}",
+    "@titleImportIssuesMore": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "titleImportIssuesExport": "Save this list",
+    "titleImportIssuesFilename": "import-rows-to-check",
+    "@titleImportIssuesFilename": {
+        "description": "File name, without extension, of the saved problem list"
+    },
+    "titleImportIssuesColumnRow": "Row",
+    "titleImportIssuesColumnProblem": "Problem",
+    "titleImportIssueRow": "Row {number}",
+    "@titleImportIssueRow": {
+        "placeholders": {
+            "number": {
+                "type": "String",
+                "example": "14"
+            }
+        }
+    },
+    "titleImportIssueMissingTitle": "Skipped: it has no title.",
+    "titleImportIssueTitleTooLong": "Skipped: the title is longer than 300 characters.",
+    "titleImportIssueAlreadyInCatalogue": "Skipped: “{value}” is already in the catalogue.",
+    "@titleImportIssueAlreadyInCatalogue": {
+        "placeholders": {
+            "value": {
+                "type": "String",
+                "example": "Muna Madan"
+            }
+        }
+    },
+    "titleImportIssueBarcodeInUse": "Copy skipped: accession number {value} is already in the catalogue.",
+    "@titleImportIssueBarcodeInUse": {
+        "placeholders": {
+            "value": {
+                "type": "String",
+                "example": "1042"
+            }
+        }
+    },
+    "titleImportIssueBarcodeRepeated": "Copy skipped: accession number {value} is already used higher up in the file.",
+    "@titleImportIssueBarcodeRepeated": {
+        "placeholders": {
+            "value": {
+                "type": "String",
+                "example": "1042"
+            }
+        }
+    },
+    "titleImportIssueValueTooLong": "Left blank, too long: “{value}”",
+    "@titleImportIssueValueTooLong": {
+        "placeholders": {
+            "value": {
+                "type": "String",
+                "example": "A very long name"
+            }
+        }
+    },
+    "titleImportIssueIsbn": "ISBN left blank, could not read “{value}”.",
+    "@titleImportIssueIsbn": {
+        "placeholders": {
+            "value": {
+                "type": "String",
+                "example": "9.78E+12"
+            }
+        }
+    },
+    "titleImportIssueYear": "Year left blank, could not read “{value}”.",
+    "@titleImportIssueYear": {
+        "placeholders": {
+            "value": {
+                "type": "String",
+                "example": "n.d."
+            }
+        }
+    },
+    "titleImportIssuePages": "Pages left blank, could not read “{value}”.",
+    "@titleImportIssuePages": {
+        "placeholders": {
+            "value": {
+                "type": "String",
+                "example": "many"
+            }
+        }
+    },
+    "titleImportIssueCost": "Cost left blank, could not read “{value}”.",
+    "@titleImportIssueCost": {
+        "placeholders": {
+            "value": {
+                "type": "String",
+                "example": "gift"
+            }
+        }
+    },
+    "titleImportIssueCopies": "Added 1 copy, could not read “{value}” as a number of copies.",
+    "@titleImportIssueCopies": {
+        "placeholders": {
+            "value": {
+                "type": "String",
+                "example": "some"
+            }
+        }
+    },
+    "titleImportIssueFormat": "Used the default format, there is no format called “{value}”.",
+    "@titleImportIssueFormat": {
+        "placeholders": {
+            "value": {
+                "type": "String",
+                "example": "Map"
+            }
+        }
+    },
+    "titleImportSubmit": "{count, plural, =1{Import 1 copy} other{Import {count} copies}}",
+    "@titleImportSubmit": {
+        "description": "Primary button; the count includes copies added to titles already catalogued",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "titleImportSubmitTitles": "{count, plural, =1{Import 1 title} other{Import {count} titles}}",
+    "@titleImportSubmitTitles": {
+        "description": "Primary button when the import adds new titles",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "titleImportDone": "{count, plural, =0{Books imported.} =1{Imported 1 title.} other{Imported {count} titles.}}",
+    "@titleImportDone": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "titleImportDoneCopies": "{count, plural, =1{1 copy added.} other{{count} copies added.}}",
+    "@titleImportDoneCopies": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "guideCatalogImportTitle": "Already have a list?",
+    "guideCatalogImportBody": "Press Import above the title list to bring in an Excel or CSV file. You match its columns and see what will be added before anything is saved."
 }
