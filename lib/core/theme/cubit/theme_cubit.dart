@@ -1,10 +1,13 @@
 // Copyright (c) 2026 Khulla Digital Library contributors.
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import 'dart:async';
+
 import 'package:bloc/bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:khulla/core/theme/app_language.dart';
 import 'package:khulla/core/theme/cubit/theme_state.dart';
+import 'package:khulla/core/theme/native_night_mode.dart';
 import 'package:khulla/core/theme/theme_storage.dart';
 import 'package:khulla_ui/khulla_ui.dart';
 
@@ -24,7 +27,10 @@ class ThemeCubit extends Cubit<ThemeState> {
           customSeed: _storage.readCustomBrand(),
           language: _storage.readAppLanguage(),
         ),
-      );
+      ) {
+    // Also syncs users who chose a theme before the native sync existed.
+    unawaited(NativeNightMode.apply(state.mode));
+  }
 
   final ThemeStorage _storage;
 
@@ -32,6 +38,7 @@ class ThemeCubit extends Cubit<ThemeState> {
     if (state.mode == mode) return;
     emit(state.copyWith(mode: mode));
     await _storage.saveThemeMode(mode);
+    await NativeNightMode.apply(mode);
   }
 
   /// Cycles system → light → dark → system, for a single toolbar control.

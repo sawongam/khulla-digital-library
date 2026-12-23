@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark twin of splash_background. Mirrors khulla_ui's dark canvas
+         (AppPalette.backgroundDark). -->
+    <color name="splash_background">#FF121212</color>
+</resources>

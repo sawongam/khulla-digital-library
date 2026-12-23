@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <color name="ic_launcher_background">#FF0A6A66</color>
+  <!-- Native splash background. Mirrors khulla_ui's light canvas
+       (AppPalette.white100); the dark twin is in values-night/colors.xml. -->
+  <color name="splash_background">#FFFFFFFF</color>
 </resources>
