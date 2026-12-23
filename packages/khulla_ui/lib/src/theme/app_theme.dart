@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: MIT
 
 import 'package:khulla_ui/khulla_ui.dart';
-import 'package:khulla_ui/src/theme/app_fonts.dart';
 import 'package:khulla_ui/src/theme/app_palette.dart';
 
 /// The app's two themes, built per density rung.

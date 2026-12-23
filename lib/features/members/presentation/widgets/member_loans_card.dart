@@ -26,6 +26,7 @@ class MemberLoansCard extends StatelessWidget {
     required this.emptyBody,
     this.isHistory = false,
     this.onReturn,
+    this.onPrintSlip,
     super.key,
   });
 
@@ -40,6 +41,9 @@ class MemberLoansCard extends StatelessWidget {
   /// history card, and for a role that cannot work the desk.
   final void Function(Loan loan)? onReturn;
 
+  /// Prints a slip listing [loans]. Null, or an empty card, hides it.
+  final VoidCallback? onPrintSlip;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -51,6 +55,13 @@ class MemberLoansCard extends StatelessWidget {
     return SectionCard(
       title: title,
       subtitle: subtitle,
+      trailing: onPrintSlip == null || loans.isEmpty
+          ? null
+          : AppTextButton(
+              icon: AppIcons.printer,
+              onPressed: onPrintSlip,
+              child: Text(l10n.loanSlipPrint),
+            ),
       child: loans.isEmpty
           ? AppEmptyView(
               variant: AppFeedbackVariant.inline,

@@ -91,6 +91,10 @@ enum AppErrorReason {
 
   // Files.
   labelSheetPrintFailed,
+  loanSlipPrintFailed,
+  importFileUnreadable,
+  importFileOldExcel,
+  importFileEmpty,
 
   // Backups.
   notABackup,

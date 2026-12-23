@@ -26,7 +26,11 @@ l.*,
 c.barcode AS barcode,
 c.title_id AS title_id,
 t.title AS title_name,
-m.full_name AS member_name
+m.full_name AS member_name,
+m.barcode AS member_barcode,
+m.email AS member_email,
+m.phone AS member_phone,
+m.send_notices AS member_send_notices
 ''';
 
   static const String _fromClause = '''
@@ -180,6 +184,10 @@ LIMIT ? OFFSET ?
       titleId: row.read<String>('title_id'),
       titleName: row.read<String>('title_name'),
       memberName: row.readNullable<String>('member_name'),
+      memberBarcode: row.readNullable<String>('member_barcode'),
+      memberEmail: row.readNullable<String>('member_email'),
+      memberPhone: row.readNullable<String>('member_phone'),
+      memberSendNotices: row.readNullable<bool>('member_send_notices'),
     );
   }
 

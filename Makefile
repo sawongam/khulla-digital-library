@@ -1,4 +1,4 @@
-.PHONY: bootstrap install-sdk build migrate db-diagram localize analyze format format-check fix test check ci clean \
+.PHONY: bootstrap install-sdk build migrate db-diagram manual localize analyze format format-check fix test check ci clean \
         copyright copyright-check \
         db-web run-web run-windows run-linux build-web build-windows build-linux build-apk pr seed-mock
 
@@ -44,6 +44,11 @@ migrate:
 ## latest drift schema snapshot. Run after `make migrate` / `make build`.
 db-diagram:
 	$(DART) tools/db_diagram.dart
+
+## Rebuild docs/khulla-user-manual.pdf from tools/manual/chapters/*.md.
+## Needs Chrome, Chromium or Edge; see tools/manual/README.md.
+manual:
+	python3 tools/manual/build_manual.py
 
 ## Regenerate AppLocalizations from lib/l10n/arb/.
 localize:

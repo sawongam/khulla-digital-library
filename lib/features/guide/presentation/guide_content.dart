@@ -313,6 +313,11 @@ GuideArticle _catalog(AppLocalizations l10n) => GuideArticle(
             route: Routes.catalogLabels,
           ),
         ]),
+        GuideCallout(
+          tone: AppStatusTone.info,
+          title: l10n.guideCatalogImportTitle,
+          body: l10n.guideCatalogImportBody,
+        ),
       ],
     ),
     GuideSection(
@@ -384,6 +389,10 @@ GuideArticle _circulation(AppLocalizations l10n) => GuideArticle(
           GuideStep(
             title: l10n.guideCirculationCheckOutStep3Title,
             body: l10n.guideCirculationCheckOutStep3Body,
+          ),
+          GuideStep(
+            title: l10n.guideCirculationCheckOutStep4Title,
+            body: l10n.guideCirculationCheckOutStep4Body,
           ),
         ]),
       ],

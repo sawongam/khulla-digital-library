@@ -322,6 +322,19 @@ abstract final class AppIcons {
   /// An aside the operator may want but does not have to read.
   static const AppIconSpec info = AppIconSpec(SolarIcons.infoCircle);
 
+  /// Toast badge for a failure: a bare cross. The toast draws the circle.
+  static const AppIconSpec toastError = AppIconSpec(SolarIcons.close);
+
+  /// Toast badge for a caution: a bare exclamation mark.
+  static const AppIconSpec toastWarning = AppIconSpec(
+    SolarIcons.exclamationMark,
+  );
+
+  /// Toast badge for a neutral notice: a lightbulb.
+  static const AppIconSpec toastInfo = AppIconSpec(
+    SolarIcons.lightbulbMinimalistic,
+  );
+
   /// Documentation or a hint.
   static const AppIconSpec help = AppIconSpec(SolarIcons.questionCircle);
 

@@ -10,6 +10,8 @@ import 'package:khulla/core/feedback/app_toast.dart';
 import 'package:khulla/core/router/routes.dart';
 import 'package:khulla/features/circulation/fine/domain/models/fine.dart';
 import 'package:khulla/features/circulation/loan/domain/models/loan.dart';
+import 'package:khulla/features/circulation/loan/presentation/loan_slip_text.dart';
+import 'package:khulla/features/members/domain/models/member.dart';
 import 'package:khulla/features/members/presentation/cubit/member_detail_cubit.dart';
 import 'package:khulla/features/members/presentation/cubit/member_detail_state.dart';
 import 'package:khulla/features/members/presentation/pages/charge_fine_dialog.dart';
@@ -153,6 +155,22 @@ class MemberDetailPage extends StatelessWidget {
     }
   }
 
+  Future<void> _printSlip(
+    BuildContext context,
+    Member member,
+    List<Loan> loans,
+  ) async {
+    final l10n = context.l10n;
+    try {
+      await context.read<MemberDetailCubit>().printLoanSlip(
+        loanSlipFor(l10n, member: member, loans: loans),
+      );
+    } on AppException catch (error) {
+      if (!context.mounted) return;
+      AppToast.error(context, message: error.localizedMessage(l10n));
+    }
+  }
+
   Future<void> _chargeFine(BuildContext context) async {
     final l10n = context.l10n;
     final result = await ChargeFineDialog.show(context);
@@ -290,6 +308,8 @@ class MemberDetailPage extends StatelessWidget {
           onReturn: canWorkTheDesk
               ? (loan) => unawaited(_returnCopy(context, loan))
               : null,
+          onPrintSlip: () =>
+              unawaited(_printSlip(context, member, state.openLoans)),
         );
         final historyCard = MemberLoansCard(
           title: l10n.memberDetailHistoryTitle,
