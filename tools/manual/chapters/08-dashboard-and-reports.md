@@ -56,7 +56,7 @@ The **Saved reports** section turns common requests into spreadsheet files (CSV)
 
 The descriptions shown in the app promise more detail than these files contain at the moment. The table above is what you actually get.
 
-For a full list of titles or members, use **Export CSV** on the **Titles** or **Members** list instead. Those files have one row per title (with copies, available copies and number of loans) or per member (with contact details, category, books out, fines and expiry date). They export whatever the list is showing, so filter first if you only need part of it.
+For a full list of titles, members or books on loan, use **Export CSV** on the **Titles**, **Members** or **Loans** list instead. Those files have one row per title (with copies, available copies and number of loans), per member (with contact details, category, books out, fines and expiry date) or per book on loan (with the member's contact details, due date and days late). They export whatever the list is showing, so filter first if you only need part of it.
 
 > [!TIP]
 > A yearly report usually needs: Reports set to **This year**, a screenshot of **Circulation over time**, the **Monthly circulation summary** and **Fine ledger** files for the numbers, and a members export for the register. Put the year in each file name so nobody mistakes last year's file for this year's.

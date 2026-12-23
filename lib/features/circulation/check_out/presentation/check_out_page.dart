@@ -12,7 +12,9 @@ import 'package:khulla/features/circulation/check_out/presentation/cubit/check_o
 import 'package:khulla/features/circulation/check_out/presentation/cubit/check_out_state.dart';
 import 'package:khulla/features/circulation/check_out/presentation/widgets/check_out_basket.dart';
 import 'package:khulla/features/circulation/check_out/presentation/widgets/check_out_member_card.dart';
+import 'package:khulla/features/circulation/check_out/presentation/widgets/check_out_receipt_card.dart';
 import 'package:khulla/features/circulation/check_out/presentation/widgets/check_out_summary_card.dart';
+import 'package:khulla/features/circulation/loan/presentation/loan_slip_text.dart';
 import 'package:khulla/l10n/l10n.dart';
 import 'package:khulla/shared/components/collection_header.dart';
 import 'package:khulla/shared/utils/app_exception_l10n.dart';
@@ -72,6 +74,19 @@ class _CheckOutPageState extends State<CheckOutPage> with DisposeBag {
       AppToast.error(context, message: error.localizedMessage(l10n));
     } finally {
       if (mounted) _refocusScan();
+    }
+  }
+
+  Future<void> _printSlip(CompletedCheckout checkout) async {
+    final cubit = context.read<CheckOutCubit>();
+    final l10n = context.l10n;
+    try {
+      await cubit.printLoanSlip(
+        loanSlipFor(l10n, member: checkout.member, loans: checkout.loans),
+      );
+    } on AppException catch (error) {
+      if (!mounted) return;
+      AppToast.error(context, message: error.localizedMessage(l10n));
     }
   }
 
@@ -148,6 +163,13 @@ class _CheckOutPageState extends State<CheckOutPage> with DisposeBag {
                       subtitle: l10n.checkOutSubtitle,
                     ),
                     SizedBox(height: spacing.lg),
+                    if (state.lastCheckout case final checkout?) ...[
+                      CheckOutReceiptCard(
+                        checkout: checkout,
+                        onPrint: () => unawaited(_printSlip(checkout)),
+                      ),
+                      SizedBox(height: spacing.md),
+                    ],
                     if (twoPane)
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,

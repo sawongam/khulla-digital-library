@@ -17,6 +17,12 @@ Either all the books in the list are checked out or none are, so a power cut or 
 
 To start from a member's page instead, open the member and press **Check out**.
 
+### Printing a slip
+
+After a checkout, press **Print slip** to give the member a list of the books and when each is due. The button stays until you choose the next member. For everything a member has out, open their page and press **Print slip** next to **On loan now**.
+
+The slip prints through your computer's normal print window. On a receipt printer it is only as long as it needs to be. On ordinary paper it prints in the top corner. Set the paper width (58 mm or 80 mm) in the printer's own settings first.
+
 ### The due date
 
 The due date is today plus the loan period, counted in calendar days. With a 14-day period, a book borrowed on the 3rd is due on the 17th. Holidays and days the library is closed are not skipped.
@@ -76,6 +82,8 @@ Khulla won't renew when:
 ![The loans list.](../../../docs/screenshots/loans.png)
 
 Each row shows the title, member, barcode, date issued, due date, status and fine. On an overdue loan, the fine is what the member would owe if the book came back today. It is only recorded when the book is actually returned.
+
+**Export CSV** saves the list, as currently filtered, as a spreadsheet file with one row per book. It includes the member's barcode, email, phone and whether they agreed to notices, so you can use it to send reminders from your own email program.
 
 The menu on each row has **Return copy**, **Renew loan** and **Open member**. It also shows **Mark copy lost**, which does nothing yet. For a lost book, follow the steps below.
 

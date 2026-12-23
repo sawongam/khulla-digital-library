@@ -2154,5 +2154,74 @@
         }
     },
     "guideCatalogImportTitle": "Already have a list?",
-    "guideCatalogImportBody": "Press Import above the title list to bring in an Excel or CSV file. You match its columns and see what will be added before anything is saved."
+    "guideCatalogImportBody": "Press Import above the title list to bring in an Excel or CSV file. You match its columns and see what will be added before anything is saved.",
+    "commonYes": "Yes",
+    "commonNo": "No",
+    "loansExportMemberBarcode": "Member barcode",
+    "errorReasonLoanSlipPrintFailed": "The loan slip could not be printed. Check the printer, then try again.",
+    "loanSlipPrint": "Print slip",
+    "loanSlipHeading": "Books on loan",
+    "loanSlipMember": "Member: {name}",
+    "@loanSlipMember": {
+        "description": "Printed loan slip",
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "loanSlipCard": "Card: {barcode}",
+    "@loanSlipCard": {
+        "description": "Printed loan slip - the member's barcode",
+        "placeholders": {
+            "barcode": {
+                "type": "String"
+            }
+        }
+    },
+    "loanSlipDate": "Date: {date}",
+    "@loanSlipDate": {
+        "description": "Printed loan slip - the day it was printed",
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "loanSlipDue": "Due {date}",
+    "@loanSlipDue": {
+        "description": "Printed loan slip - when one book goes back",
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "loanSlipCount": "{count, plural, =1{1 book} other{{count} books}}",
+    "@loanSlipCount": {
+        "description": "Printed loan slip - how many books are listed",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "loanSlipFooter": "Please return by the due date.",
+    "checkOutReceiptSummary": "{count, plural, =1{1 copy} other{{count} copies}} for {member}, due back {date}.",
+    "@checkOutReceiptSummary": {
+        "description": "Check-out desk - the checkout that just went through",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            },
+            "member": {
+                "type": "String"
+            },
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "guideCirculationCheckOutStep4Title": "Print a slip if they want one",
+    "guideCirculationCheckOutStep4Body": "Press Print slip after confirming for a list of the books and their due dates. It fits a receipt printer or ordinary paper. A member's own page prints one for everything they have out."
 }

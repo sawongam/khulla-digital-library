@@ -10,6 +10,8 @@ import 'package:khulla/core/format/app_date_format.dart';
 import 'package:khulla/features/catalog/copy/domain/copy_repository.dart';
 import 'package:khulla/features/catalog/copy/domain/models/copy.dart';
 import 'package:khulla/features/circulation/check_out/presentation/cubit/check_out_state.dart';
+import 'package:khulla/features/circulation/loan/data/loan_slip_printer.dart';
+import 'package:khulla/features/circulation/loan/domain/models/loan_slip.dart';
 import 'package:khulla/features/circulation/shared/domain/circulation_repository.dart';
 import 'package:khulla/features/circulation/shared/domain/circulation_rules.dart';
 import 'package:khulla/features/circulation/shared/domain/models/effective_loan_rules.dart';
@@ -32,11 +34,13 @@ class CheckOutCubit extends Cubit<CheckOutState> {
     this._circulationRepository,
     this._copyRepository,
     this._memberRepository,
+    this._slipPrinter,
   ) : super(const CheckOutState());
 
   final CirculationRepository _circulationRepository;
   final CopyRepository _copyRepository;
   final MemberRepository _memberRepository;
+  final LoanSlipPrinter _slipPrinter;
 
   Timer? _memberLookupTimer;
 
@@ -91,6 +95,7 @@ class CheckOutCubit extends Cubit<CheckOutState> {
         emit(
           state.copyWith(
             member: exact,
+            lastCheckout: null,
             rules: rules,
             memberMatches: const [],
             isLookingUpMember: false,
@@ -137,6 +142,7 @@ class CheckOutCubit extends Cubit<CheckOutState> {
       emit(
         state.copyWith(
           member: member,
+          lastCheckout: null,
           rules: rules,
           memberMatches: const [],
           memberQuery: '',
@@ -197,6 +203,7 @@ class CheckOutCubit extends Cubit<CheckOutState> {
       emit(
         state.copyWith(
           member: member,
+          lastCheckout: null,
           rules: rules,
           memberMatches: const [],
           memberQuery: '',
@@ -265,7 +272,8 @@ class CheckOutCubit extends Cubit<CheckOutState> {
     );
   }
 
-  /// Creates loans for every copy in the basket, then clears the desk.
+  /// Creates loans for every copy in the basket, then clears the desk, leaving
+  /// only [CheckOutState.lastCheckout].
   ///
   /// Emits and rethrows on failure so the confirm action can toast without
   /// losing the basket.
@@ -275,18 +283,22 @@ class CheckOutCubit extends Cubit<CheckOutState> {
 
     emit(state.copyWith(isSubmitting: true, error: null));
     try {
-      await _circulationRepository.checkOutCopies(
+      final loans = await _circulationRepository.checkOutCopies(
         memberId: member.id,
         barcodes: state.basket.map((copy) => copy.barcode).toList(),
       );
       if (isClosed) return;
-      emit(const CheckOutState());
+      emit(CheckOutState(lastCheckout: (member: member, loans: loans)));
     } on AppException catch (error) {
       if (isClosed) return;
       emit(state.copyWith(isSubmitting: false, error: error));
       rethrow;
     }
   }
+
+  /// Opens the print dialog for [slip]. Returns false when it was dismissed;
+  /// rethrows on failure.
+  Future<bool> printLoanSlip(LoanSlip slip) => _slipPrinter.printSlip(slip);
 
   @override
   Future<void> close() {
