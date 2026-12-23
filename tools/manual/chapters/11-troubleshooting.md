@@ -49,6 +49,8 @@ Khulla's messages say what stopped an action. Find the message below to see what
 | *Return its copies before archiving this title.* | Wait until every copy is back and none is on the hold shelf. |
 | *That doesn't look like an ISBN.* | An ISBN has 10 or 13 digits. Check it, or leave the field blank. |
 | *No book found for that ISBN.* | Open Library doesn't know this book. Fill in the details by hand. |
+| *That file could not be read.* (when importing) | Choose an Excel (`.xlsx`) or CSV file. If it is one, open it in your spreadsheet program and save it again. |
+| *That is an older Excel file, or one with a password.* | Open it in Excel, choose **Save As**, pick **Excel Workbook (.xlsx)** without a password, and import the new file. |
 | *Couldn't reach the book lookup service.* | The computer is offline. Fill in the details by hand. |
 
 ## Other problems

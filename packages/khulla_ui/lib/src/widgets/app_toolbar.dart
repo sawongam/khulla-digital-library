@@ -33,6 +33,9 @@ class AppToolbar extends StatelessWidget {
   /// Preferred search width on a wide toolbar. It still shrinks to fit.
   final double searchWidth;
 
+  /// Room allowed for one text action, its gap included.
+  static const double _actionWidth = 120;
+
   @override
   Widget build(BuildContext context) {
     final spacing = context.appSpacing;
@@ -40,7 +43,11 @@ class AppToolbar extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final stacked = constraints.maxWidth < searchWidth + 240;
+        // Every action takes its room before the filters do, so each one moves
+        // the point where the filters need a row of their own.
+        final stacked =
+            constraints.maxWidth <
+            searchWidth + 240 + actions.length * _actionWidth;
 
         // A phone has seven chips and no room to wrap them: three rows of
         // filters would push the first record below the fold. They sit in one

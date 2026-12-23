@@ -313,6 +313,11 @@ GuideArticle _catalog(AppLocalizations l10n) => GuideArticle(
             route: Routes.catalogLabels,
           ),
         ]),
+        GuideCallout(
+          tone: AppStatusTone.info,
+          title: l10n.guideCatalogImportTitle,
+          body: l10n.guideCatalogImportBody,
+        ),
       ],
     ),
     GuideSection(

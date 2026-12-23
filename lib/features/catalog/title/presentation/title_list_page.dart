@@ -18,6 +18,7 @@ import 'package:khulla/features/catalog/title/presentation/cubit/title/title_sta
 import 'package:khulla/features/catalog/title/presentation/title_form_dialog.dart';
 import 'package:khulla/features/catalog/title/presentation/title_list_refresh.dart';
 import 'package:khulla/features/catalog/title/presentation/widgets/title_card.dart';
+import 'package:khulla/features/catalog/title_import/presentation/title_import_dialog.dart';
 import 'package:khulla/features/users/domain/user_role.dart';
 import 'package:khulla/l10n/l10n.dart';
 import 'package:khulla/shared/domain/activity_window.dart';
@@ -70,6 +71,13 @@ class _TitleListPageState extends State<TitleListPage> {
   Future<void> _addTitle() async {
     final saved = await TitleFormDialog.show(context);
     if (saved == true && mounted) {
+      await context.read<TitleCubit>().loadTitles();
+    }
+  }
+
+  Future<void> _importTitles() async {
+    final imported = await TitleImportDialog.show(context);
+    if (imported == true && mounted) {
       await context.read<TitleCubit>().loadTitles();
     }
   }
@@ -343,6 +351,13 @@ class _TitleListPageState extends State<TitleListPage> {
                 AppTextButton(
                   onPressed: cubit.clearFilters,
                   child: Text(l10n.commonClearFilters),
+                ),
+              // Here on an empty catalogue too: a new library arriving with a
+              // spreadsheet is who needs this most.
+              if (context.canManage(StaffPermission.catalog))
+                AppTextButton(
+                  onPressed: () => unawaited(_importTitles()),
+                  child: Text(l10n.titleImportAction),
                 ),
               if (state.totalCount > 0)
                 AppTextButton(
