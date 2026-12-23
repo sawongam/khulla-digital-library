@@ -18,6 +18,7 @@ export 'src/gallery/app_gallery_section.dart';
 export 'src/gallery/app_gallery_specimens.dart';
 export 'src/gallery/app_gallery_states.dart';
 export 'src/gallery/app_gallery_surfaces.dart';
+export 'src/icons/app_checkmark.dart';
 export 'src/icons/app_icon.dart';
 export 'src/icons/app_icon_spec.dart';
 export 'src/icons/app_icons.dart';
