@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4.0
 
 - Import your book list from an Excel or CSV file, and check it before saving
 - Print a loan slip after check-out or from a member's page
