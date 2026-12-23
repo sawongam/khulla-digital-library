@@ -390,6 +390,10 @@ GuideArticle _circulation(AppLocalizations l10n) => GuideArticle(
             title: l10n.guideCirculationCheckOutStep3Title,
             body: l10n.guideCirculationCheckOutStep3Body,
           ),
+          GuideStep(
+            title: l10n.guideCirculationCheckOutStep4Title,
+            body: l10n.guideCirculationCheckOutStep4Body,
+          ),
         ]),
       ],
     ),

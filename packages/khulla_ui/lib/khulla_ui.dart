@@ -27,6 +27,7 @@ export 'src/theme/app_brand_theme.dart';
 export 'src/theme/app_breakpoints.dart';
 export 'src/theme/app_colors.dart';
 export 'src/theme/app_density.dart';
+export 'src/theme/app_fonts.dart';
 export 'src/theme/app_metrics.dart';
 export 'src/theme/app_motion.dart';
 export 'src/theme/app_radius.dart';

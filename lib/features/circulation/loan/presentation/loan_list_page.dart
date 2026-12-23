@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:khulla/core/error/app_exception.dart';
 import 'package:khulla/core/feedback/app_toast.dart';
+import 'package:khulla/core/files/save_csv_file.dart';
 import 'package:khulla/core/router/routes.dart';
 import 'package:khulla/features/circulation/loan/domain/models/loan.dart';
 import 'package:khulla/features/circulation/loan/presentation/cubit/loan_list_cubit.dart';
@@ -14,8 +15,10 @@ import 'package:khulla/features/circulation/loan/presentation/cubit/loan_list_st
 import 'package:khulla/features/circulation/loan/presentation/widgets/loan_list_columns.dart';
 import 'package:khulla/features/circulation/loan/presentation/widgets/loan_list_widgets.dart';
 import 'package:khulla/features/circulation/shared/domain/loan_status.dart';
+import 'package:khulla/features/circulation/shared/presentation/circulation_labels.dart';
 import 'package:khulla/features/users/domain/user_role.dart';
 import 'package:khulla/l10n/l10n.dart';
+import 'package:khulla/shared/presentation/cubit/library_features_cubit.dart';
 import 'package:khulla/shared/utils/app_exception_l10n.dart';
 import 'package:khulla/shared/utils/permission_context.dart';
 import 'package:khulla/shared/widgets/collection_page_view.dart';
@@ -75,6 +78,66 @@ class LoanListPage extends StatelessWidget {
     }
   }
 
+  /// Writes every loan the current filters match to a CSV, with the contact
+  /// details a mail merge or a printing tool needs.
+  Future<void> _exportLoans(BuildContext context) async {
+    final l10n = context.l10n;
+    final chargesFines = context
+        .read<LibraryFeaturesCubit>()
+        .state
+        .chargesFines;
+    try {
+      final loans = await context.read<LoanListCubit>().loadLoansForExport();
+      final saved = await saveCsvFile(
+        filename: '${l10n.navCirculationLoans.toLowerCase()}.csv',
+        header: [
+          l10n.loansColumnMember,
+          l10n.loansExportMemberBarcode,
+          l10n.fieldEmail,
+          l10n.fieldPhone,
+          l10n.memberFormNotifications,
+          l10n.loansColumnTitle,
+          l10n.loansColumnBarcode,
+          l10n.loansColumnIssued,
+          l10n.loansColumnDue,
+          l10n.commonStatus,
+          l10n.returnsColumnDaysLate,
+          if (chargesFines) l10n.loansColumnFine,
+        ],
+        rows: [
+          for (final loan in loans)
+            [
+              loan.memberName ?? '',
+              loan.memberBarcode ?? '',
+              loan.memberEmail ?? '',
+              loan.memberPhone ?? '',
+              switch (loan.memberSendNotices) {
+                true => l10n.commonYes,
+                false => l10n.commonNo,
+                null => '',
+              },
+              loan.titleName ?? '',
+              loan.barcode ?? '',
+              loan.issuedOn,
+              loan.dueOn,
+              loan.status.label(l10n),
+              '${loan.daysLate}',
+              if (chargesFines) loan.accruedFine.display(),
+            ],
+        ],
+      );
+      if (saved == null || !context.mounted) return;
+      AppToast.success(
+        context,
+        message: l10n.commonExportedRows(loans.length),
+        description: saved.path,
+      );
+    } on AppException catch (error) {
+      if (!context.mounted) return;
+      AppToast.error(context, message: error.localizedMessage(l10n));
+    }
+  }
+
   /// Opens the member's page; a deleted member has none, so nothing happens.
   void _openMember(BuildContext context, String? memberId) {
     if (memberId == null) return;
@@ -120,6 +183,9 @@ class LoanListPage extends StatelessWidget {
             onSearchChanged: cubit.searchChanged,
             onStatusFilterChanged: cubit.statusFilterChanged,
             onClearFilters: cubit.clearFilters,
+            onExport: state.totalCount == 0
+                ? null
+                : () => unawaited(_exportLoans(context)),
           ),
           items: state.loans,
           columns: loanListColumns(

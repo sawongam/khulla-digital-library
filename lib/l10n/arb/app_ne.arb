@@ -1840,5 +1840,20 @@
   "titleImportDone": "{count, plural, =0{पुस्तकहरू आयात भए।} =1{१ शीर्षक आयात भयो।} other{{count} शीर्षक आयात भए।}}",
   "titleImportDoneCopies": "{count, plural, =1{१ प्रति थपियो।} other{{count} प्रति थपिए।}}",
   "guideCatalogImportTitle": "पहिले नै सूची छ?",
-  "guideCatalogImportBody": "Excel वा CSV फाइल ल्याउन शीर्षक सूचीमाथिको आयात गर्नुहोस् थिच्नुहोस्। केही सुरक्षित हुनुअघि तपाईं स्तम्भहरू मिलाउनुहुन्छ र के थपिँदैछ हेर्नुहुन्छ।"
+  "guideCatalogImportBody": "Excel वा CSV फाइल ल्याउन शीर्षक सूचीमाथिको आयात गर्नुहोस् थिच्नुहोस्। केही सुरक्षित हुनुअघि तपाईं स्तम्भहरू मिलाउनुहुन्छ र के थपिँदैछ हेर्नुहुन्छ।",
+  "commonYes": "हो",
+  "commonNo": "होइन",
+  "loansExportMemberBarcode": "सदस्यको बारकोड",
+  "errorReasonLoanSlipPrintFailed": "सापटी पर्ची छाप्न सकिएन। प्रिन्टर जाँचेर फेरि प्रयास गर्नुहोस्।",
+  "loanSlipPrint": "पर्ची छाप्नुहोस्",
+  "loanSlipHeading": "सापटीमा रहेका पुस्तकहरू",
+  "loanSlipMember": "सदस्य: {name}",
+  "loanSlipCard": "कार्ड: {barcode}",
+  "loanSlipDate": "मिति: {date}",
+  "loanSlipDue": "फिर्ता मिति {date}",
+  "loanSlipCount": "{count, plural, =1{१ पुस्तक} other{{count} पुस्तक}}",
+  "loanSlipFooter": "कृपया तोकिएको मितिभित्र फिर्ता गर्नुहोस्।",
+  "checkOutReceiptSummary": "{member} लाई {count, plural, =1{१ प्रति} other{{count} प्रति}}, फिर्ता मिति {date}।",
+  "guideCirculationCheckOutStep4Title": "चाहेमा पर्ची छाप्नुहोस्",
+  "guideCirculationCheckOutStep4Body": "पुष्टि गरेपछि पुस्तक र फिर्ता मितिको सूचीका लागि पर्ची छाप्नुहोस् थिच्नुहोस्। यो रसिद प्रिन्टर वा साधारण कागज दुवैमा मिल्छ। सदस्यको आफ्नै पृष्ठबाट उनीसँग भएका सबै पुस्तकको पर्ची छाप्न सकिन्छ।"
 }

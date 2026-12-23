@@ -7,7 +7,9 @@ import 'package:khulla/core/error/app_exception.dart';
 import 'package:khulla/core/money/money.dart';
 import 'package:khulla/features/catalog/shared/domain/copy_condition.dart';
 import 'package:khulla/features/circulation/fine/domain/models/fine_query.dart';
+import 'package:khulla/features/circulation/loan/data/loan_slip_printer.dart';
 import 'package:khulla/features/circulation/loan/domain/models/loan_query.dart';
+import 'package:khulla/features/circulation/loan/domain/models/loan_slip.dart';
 import 'package:khulla/features/circulation/shared/domain/circulation_repository.dart';
 import 'package:khulla/features/circulation/shared/domain/fine_reason.dart';
 import 'package:khulla/features/members/domain/member_repository.dart';
@@ -21,11 +23,12 @@ import 'package:khulla/shared/models/load_status.dart';
 /// rethrows so the confirming dialog can toast.
 @injectable
 class MemberDetailCubit extends Cubit<MemberDetailState> {
-  MemberDetailCubit(this._members, this._circulation)
+  MemberDetailCubit(this._members, this._circulation, this._slipPrinter)
     : super(const MemberDetailState());
 
   final MemberRepository _members;
   final CirculationRepository _circulation;
+  final LoanSlipPrinter _slipPrinter;
 
   /// Loads the member, open loans, returned loans and unpaid fines.
   Future<void> loadMember(String id) async {
@@ -117,6 +120,10 @@ class MemberDetailCubit extends Cubit<MemberDetailState> {
     if (isClosed) return;
     await loadMember(memberId);
   }
+
+  /// Opens the print dialog for [slip]. Returns false when it was dismissed;
+  /// rethrows on failure.
+  Future<bool> printLoanSlip(LoanSlip slip) => _slipPrinter.printSlip(slip);
 
   /// Charges a one-off fine by hand and reloads the member. Rethrows on failure.
   Future<void> chargeFine(

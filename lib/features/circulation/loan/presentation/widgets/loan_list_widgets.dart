@@ -81,6 +81,7 @@ class LoanListToolbar extends StatelessWidget {
     required this.onSearchChanged,
     required this.onStatusFilterChanged,
     required this.onClearFilters,
+    this.onExport,
     super.key,
   });
 
@@ -89,6 +90,9 @@ class LoanListToolbar extends StatelessWidget {
   final ValueChanged<String> onSearchChanged;
   final ValueChanged<LoanStatus?> onStatusFilterChanged;
   final VoidCallback onClearFilters;
+
+  /// Exports the matching loans. Null hides the action.
+  final VoidCallback? onExport;
 
   @override
   Widget build(BuildContext context) {
@@ -133,6 +137,11 @@ class LoanListToolbar extends StatelessWidget {
           AppTextButton(
             onPressed: onClearFilters,
             child: Text(l10n.commonClearFilters),
+          ),
+        if (onExport case final export?)
+          AppTextButton(
+            onPressed: export,
+            child: Text(l10n.commonExportCsv),
           ),
       ],
     );

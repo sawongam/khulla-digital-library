@@ -30,6 +30,12 @@ abstract class Loan with _$Loan {
     String? titleName,
     String? memberId,
     String? memberName,
+    String? memberBarcode,
+    String? memberEmail,
+    String? memberPhone,
+
+    /// Whether the member agreed to reminders. Null once they are deleted.
+    bool? memberSendNotices,
     DateTime? returnedAt,
     CopyCondition? returnCondition,
     String? checkedOutByStaffId,

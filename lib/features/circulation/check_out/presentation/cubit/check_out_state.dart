@@ -4,10 +4,14 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:khulla/core/error/app_exception.dart';
 import 'package:khulla/features/catalog/copy/domain/models/copy.dart';
+import 'package:khulla/features/circulation/loan/domain/models/loan.dart';
 import 'package:khulla/features/circulation/shared/domain/models/effective_loan_rules.dart';
 import 'package:khulla/features/members/domain/models/member.dart';
 
 part 'check_out_state.freezed.dart';
+
+/// A checkout that was recorded: who took what.
+typedef CompletedCheckout = ({Member member, List<Loan> loans});
 
 /// Check-out desk: selected member, basket, and effective loan rules.
 @freezed
@@ -20,6 +24,10 @@ abstract class CheckOutState with _$CheckOutState {
     @Default(false) bool isLookingUpMember,
     @Default(<Member>[]) List<Member> memberMatches,
     @Default('') String memberQuery,
+
+    /// The last checkout, kept until the next member is chosen so its slip
+    /// can be printed.
+    CompletedCheckout? lastCheckout,
     AppException? error,
   }) = _CheckOutState;
 

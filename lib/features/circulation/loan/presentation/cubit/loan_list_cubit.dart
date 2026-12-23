@@ -7,6 +7,7 @@ import 'package:bloc/bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:khulla/core/error/app_exception.dart';
 import 'package:khulla/features/catalog/shared/domain/copy_condition.dart';
+import 'package:khulla/features/circulation/loan/domain/models/loan.dart';
 import 'package:khulla/features/circulation/loan/domain/models/loan_query.dart';
 import 'package:khulla/features/circulation/loan/presentation/cubit/loan_list_state.dart';
 import 'package:khulla/features/circulation/reservation/domain/models/reservation_query.dart';
@@ -70,6 +71,15 @@ class LoanListCubit extends Cubit<LoanListState> {
       state.copyWith(query: state.query.copyWith(status: status, offset: 0)),
     );
     return loadOpenLoans();
+  }
+
+  /// Every open loan the current filters match, not just this page, for the
+  /// CSV export. Rethrows on failure - the caller toasts.
+  Future<List<Loan>> loadLoansForExport() async {
+    final result = await _repository.findOpenLoans(
+      state.query.copyWith(offset: 0, limit: -1),
+    );
+    return result.items;
   }
 
   void searchChanged(String value) {
