@@ -80,7 +80,7 @@ jobs:
 
           if ! tools/release_notes.sh "$version" >/dev/null; then
             echo "::error file=CHANGELOG.md::No notes for $version." \
-                 "Add a \"## $version\" section with a \"What's new:\" list."
+                 "Add a \"## $version\" section with a short list."
             exit 1
           fi
 
