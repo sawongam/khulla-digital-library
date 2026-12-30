@@ -130,6 +130,67 @@ void main() {
     );
   });
 
+  group('shelf location', () {
+    Future<Title> saveTitle({String? id, String? shelf, int copies = 0}) =>
+        titles.saveTitle(
+          id: id,
+          title: 'Twilight Time',
+          author: 'Emma Blair',
+          formatId: formatId,
+          lendable: true,
+          replacementCost: Money.zero,
+          shelf: shelf,
+          initialCopies: copies,
+        );
+
+    test(
+      'changing the title moves the copies that were on its shelf',
+      () async {
+        final title = await saveTitle(shelf: 'BLA', copies: 2);
+        final [moved, elsewhere] = await copies.findCopiesByTitleId(title.id);
+        await copies.updateCopyDetails(
+          elsewhere.id,
+          barcode: elsewhere.barcode,
+          shelf: 'Display',
+        );
+        final other = await saveTitle(shelf: 'BLA', copies: 1);
+
+        await saveTitle(id: title.id, shelf: 'ZZZ');
+
+        expect((await copies.findCopy(moved.id))!.shelf, 'ZZZ');
+        expect((await copies.findCopy(elsewhere.id))!.shelf, 'Display');
+        final untouched = await copies.findCopiesByTitleId(other.id);
+        expect(untouched.single.shelf, 'BLA');
+
+        await saveTitle(id: title.id);
+        expect((await copies.findCopy(moved.id))!.shelf, '');
+        expect((await copies.findCopy(elsewhere.id))!.shelf, 'Display');
+      },
+    );
+
+    test(
+      'a copy with no shelf of its own reads and sorts by the title',
+      () async {
+        final title = await saveTitle(copies: 2);
+        final [blank, own] = await copies.findCopiesByTitleId(title.id);
+        await copies.updateCopyDetails(
+          own.id,
+          barcode: own.barcode,
+          shelf: 'AAA',
+        );
+
+        await saveTitle(id: title.id, shelf: 'BIL');
+
+        expect((await copies.findCopy(blank.id))!.shelf, 'BIL');
+        expect((await copies.findCopyByBarcode(blank.barcode))!.shelf, 'BIL');
+        final sorted = await copies.findCopies(
+          const CopyQuery(sortColumn: 'shelf', sortAscending: true),
+        );
+        expect(sorted.items.map((c) => c.shelf), ['AAA', 'BIL']);
+      },
+    );
+  });
+
   test('restoreCopy refuses while the title is archived', () async {
     final titleId = await seedTitle('Matilda', 'KDL1');
     final copy = (await copies.findCopyByBarcode('KDL1'))!;

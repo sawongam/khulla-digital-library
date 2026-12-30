@@ -25,6 +25,10 @@ class LocalCopyDataSource implements CopyLocalDataSource {
 
   static const String _source = 'LocalCopyDataSource';
 
+  /// A copy with no shelf of its own sits on its title's.
+  static const String _effectiveShelf =
+      "COALESCE(NULLIF(TRIM(c.shelf), ''), t.shelf)";
+
   @override
   Future<CopyListResult> findCopies(CopyQuery query) => guardDatabase(
     () async {
@@ -58,7 +62,7 @@ class LocalCopyDataSource implements CopyLocalDataSource {
 
       final order = switch (query.sortColumn) {
         'title' => 't.title ${query.sortAscending ? 'ASC' : 'DESC'}',
-        'shelf' => 'c.shelf ${query.sortAscending ? 'ASC' : 'DESC'}',
+        'shelf' => '$_effectiveShelf ${query.sortAscending ? 'ASC' : 'DESC'}',
         'status' => 'c.status ${query.sortAscending ? 'ASC' : 'DESC'}',
         'barcode' => 'c.barcode ${query.sortAscending ? 'ASC' : 'DESC'}',
         _ => 'c.created_at ${query.sortAscending ? 'ASC' : 'DESC'}',
@@ -70,6 +74,7 @@ class LocalCopyDataSource implements CopyLocalDataSource {
           '''
 SELECT c.*,
        t.title AS title_name,
+       $_effectiveShelf AS effective_shelf,
        m.full_name AS borrower,
        l.due_at AS due_at
 FROM copies c
@@ -110,7 +115,7 @@ LIMIT ? OFFSET ?''';
       barcode: row.read<String>('barcode'),
       titleId: row.read<String>('title_id'),
       titleName: row.read<String>('title_name'),
-      shelf: row.readNullable<String>('shelf') ?? '',
+      shelf: row.readNullable<String>('effective_shelf') ?? '',
       status: CopyStatus.values.byName(row.read<String>('status')),
       acquiredAt: row.read<DateTime>('acquired_at'),
       notes: row.readNullable<String>('notes'),
@@ -137,6 +142,7 @@ LIMIT ? OFFSET ?''';
             '''
 SELECT c.*,
        t.title AS title_name,
+       $_effectiveShelf AS effective_shelf,
        m.full_name AS borrower,
        l.due_at AS due_at
 FROM copies c
@@ -166,6 +172,7 @@ WHERE c.archived_at IS NULL AND c.barcode = ?
           '''
 SELECT c.*,
        t.title AS title_name,
+       $_effectiveShelf AS effective_shelf,
        NULL AS borrower,
        NULL AS due_at
 FROM copies c
@@ -202,6 +209,7 @@ WHERE c.barcode = ?
             '''
 SELECT c.*,
        t.title AS title_name,
+       $_effectiveShelf AS effective_shelf,
        m.full_name AS borrower,
        l.due_at AS due_at
 FROM copies c

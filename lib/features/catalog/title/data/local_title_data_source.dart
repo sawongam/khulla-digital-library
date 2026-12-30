@@ -235,12 +235,29 @@ WHERE t.id = ?
 
   @override
   Future<Title> updateTitle(Title title) => guardDatabase(
-    () async {
+    () => _db.transaction(() async {
+      final previous = await findTitleById(title.id);
       await (_db.update(
         _db.titles,
       )..where((t) => t.id.equals(title.id))).write(title.toCompanion());
+
+      // Copies are stamped with the title's shelf when they are added, so the
+      // ones still on it move with it. A copy shelved elsewhere stays put, and
+      // one with no shelf of its own reads the title's anyway.
+      final oldShelf = previous?.shelf;
+      if (oldShelf != null && oldShelf != title.shelf) {
+        await (_db.update(_db.copies)..where(
+              (c) => c.titleId.equals(title.id) & c.shelf.equals(oldShelf),
+            ))
+            .write(
+              CopiesCompanion(
+                shelf: Value(title.shelf),
+                updatedAt: Value(title.updatedAt),
+              ),
+            );
+      }
       return (await findTitleById(title.id))!;
-    },
+    }),
     source: '$_source.updateTitle',
   );
 
