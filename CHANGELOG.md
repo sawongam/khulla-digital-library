@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Changing a title's shelf location now updates its copies too
+- Copies with no shelf of their own show the title's shelf
+
 ## 1.4.0
 
 - Import your book list from an Excel or CSV file, and check it before saving
